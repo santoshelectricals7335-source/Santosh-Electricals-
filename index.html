@@ -27,6 +27,7 @@
             --facebook: #3b5998;
             --instagram: #E1306C;
             --twitter: #1DA1F2;
+            --solar: #FF9800;
             
             --shadow-sm: 0 2px 8px rgba(0,0,0,0.1);
             --shadow-md: 0 4px 12px rgba(0,0,0,0.15);
@@ -132,6 +133,10 @@
         
         .text-light {
             color: var(--light);
+        }
+        
+        .text-solar {
+            color: var(--solar);
         }
         
         /* ===== LAYOUT & CONTAINERS ===== */
@@ -508,6 +513,18 @@
             color: white;
         }
         
+        .btn-solar {
+            background-color: var(--solar);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn-solar:hover {
+            background-color: #e68900;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 152, 0, 0.3);
+        }
+        
         .btn-full {
             width: 100%;
         }
@@ -646,6 +663,65 @@
             font-size: 1.5rem;
         }
         
+        /* Solar Sub Tabs */
+        .solar-sub-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .solar-sub-tab {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background-color: white;
+            border: 2px solid var(--light);
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+        }
+        
+        .solar-sub-tab i {
+            color: var(--solar);
+        }
+        
+        .solar-sub-tab.active {
+            background-color: var(--solar);
+            color: white;
+            border-color: var(--solar);
+        }
+        
+        .solar-sub-tab.active i {
+            color: white;
+        }
+        
+        .solar-sub-tab:hover:not(.active) {
+            border-color: var(--solar);
+        }
+        
+        .solar-content {
+            display: none;
+        }
+        
+        .solar-content.active {
+            display: block;
+        }
+        
+        .subsidy-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--success) 0%, #2ecc71 100%);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-full);
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-left: 0.5rem;
+        }
+        
         /* ===== PRODUCTS GRID ===== */
         .products-grid {
             display: grid;
@@ -761,6 +837,11 @@
             font-weight: 600;
         }
         
+        .feature-tag-solar {
+            background-color: rgba(255, 152, 0, 0.1);
+            color: var(--solar);
+        }
+        
         .product-actions {
             display: flex;
             gap: 0.5rem;
@@ -798,6 +879,20 @@
         
         .btn-enquiry:hover {
             background-color: #e1e8f0;
+        }
+        
+        /* Solar Product Card Special Styling */
+        .solar-card {
+            border-color: rgba(255, 152, 0, 0.2);
+        }
+        
+        .solar-card:hover {
+            border-color: var(--solar);
+            box-shadow: 0 10px 25px rgba(255, 152, 0, 0.15);
+        }
+        
+        .solar-card .product-title {
+            color: var(--solar);
         }
         
         /* ===== BRANDS SECTION ===== */
@@ -1305,6 +1400,17 @@
                 font-size: 0.9rem;
             }
             
+            .solar-sub-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .solar-sub-tab {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+            
             .footer-grid {
                 gap: 2rem;
             }
@@ -1433,8 +1539,8 @@
     <section class="hero" id="home">
         <div class="container">
             <div class="hero-content">
-                <h1>Premium Electrical Products in Satara</h1>
-                <p>Your trusted source for Konexx, Su-vastika, Eastman, Orpat, Oreva and other top electrical brands in Kesarkar Peth, Satara. Quality products with warranty and reliable service.</p>
+                <h1>Premium Electrical & Solar Products in Satara</h1>
+                <p>Your trusted source for Konexx, Su-vastika, Eastman, Orpat, Oreva, Exide, Amaron and other top electrical brands in Kesarkar Peth, Satara. Quality products with warranty and reliable service.</p>
                 <div class="hero-buttons">
                     <a href="#products" class="btn btn-primary">
                         <i class="fas fa-shopping-cart"></i> Browse Products
@@ -1455,13 +1561,26 @@
         <div class="container">
             <div class="section-title">
                 <h2>Our Products</h2>
-                <p>Browse our wide range of electrical products from trusted brands with warranty</p>
+                <p>Browse our wide range of electrical and solar products from trusted brands with warranty</p>
             </div>
             
-            <!-- Category Tabs -->
+            <!-- Category Tabs - UPDATED ORDER -->
             <div class="category-section">
                 <div class="category-tabs">
-                    <div class="category-tab active" data-category="led-bulbs">
+                    <!-- Inverters moved to first position -->
+                    <div class="category-tab active" data-category="inverters">
+                        <i class="fas fa-bolt"></i> Inverters
+                    </div>
+                    <!-- Batteries moved to second position -->
+                    <div class="category-tab" data-category="batteries">
+                        <i class="fas fa-car-battery"></i> Batteries
+                    </div>
+                    <!-- NEW: Solar Rooftop Tab -->
+                    <div class="category-tab" data-category="solar-rooftop">
+                        <i class="fas fa-solar-panel"></i> Solar Rooftop
+                    </div>
+                    <!-- Original tabs moved down -->
+                    <div class="category-tab" data-category="led-bulbs">
                         <i class="fas fa-lightbulb"></i> LED Bulbs
                     </div>
                     <div class="category-tab" data-category="flood-lights">
@@ -1476,16 +1595,1233 @@
                     <div class="category-tab" data-category="irons">
                         <i class="fas fa-tshirt"></i> Electric Irons
                     </div>
-                    <div class="category-tab" data-category="inverters">
-                        <i class="fas fa-bolt"></i> Inverters
+                </div>
+                
+                <!-- Inverters Category - NOW FIRST TAB -->
+                <div class="category-content active" id="inverters">
+                    <div class="category-header">
+                        <h3>Inverters - Su-vastika</h3>
+                        <p>Pure sine wave inverters for uninterrupted power supply</p>
                     </div>
-                    <div class="category-tab" data-category="batteries">
-                        <i class="fas fa-car-battery"></i> Batteries
+                    <div class="products-grid">
+                        <!-- Su-vastika 850VA Inverter -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://5.imimg.com/data5/SELLER/Default/2025/1/482539339/LF/LQ/FK/239517102/su-vastika-sine-wave-850-va-12v-ups.jpg" alt="Su-vastika 850VA Inverter">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Su-vastika 850VA Pure Sine Wave</div>
+                                <div class="product-brand">Su-vastika</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Capacity:</span>
+                                        <span class="spec-value">850VA (12V)</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Type:</span>
+                                        <span class="spec-value">Home UPS</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Battery:</span>
+                                        <span class="spec-value">Tubular, SMF</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Pure Sine Wave</span>
+                                    <span class="feature-tag">Digital Display</span>
+                                    <span class="feature-tag">LCD Screen</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Su-vastika 850VA Pure Sine Wave Inverter">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Su-vastika 1250VA Inverter -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://m.media-amazon.com/images/I/41JWp3cppsL._AC_UF1000,1000_QL80_.jpg" alt="Su-vastika 1250VA Inverter">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Su-vastika 1250VA Pure Sine Wave</div>
+                                <div class="product-brand">Su-vastika</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Capacity:</span>
+                                        <span class="spec-value">1250VA (12V)</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Type:</span>
+                                        <span class="spec-value">Home UPS</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Battery:</span>
+                                        <span class="spec-value">Tubular, SMF</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Pure Sine Wave</span>
+                                    <span class="feature-tag">Digital Display</span>
+                                    <span class="feature-tag">High Efficiency</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Su-vastika 1250VA Pure Sine Wave Inverter">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Su-vastika 1350VA Inverter -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://m.media-amazon.com/images/I/51U3zaJGuXL._AC_UF894,1000_QL80_.jpg" alt="Su-vastika 1350VA Inverter">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Su-vastika 1350VA Pure Sine Wave</div>
+                                <div class="product-brand">Su-vastika</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Capacity:</span>
+                                        <span class="spec-value">1350VA (12V)</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Type:</span>
+                                        <span class="spec-value">Home UPS</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Battery:</span>
+                                        <span class="spec-value">Tubular, SMF</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Pure Sine Wave</span>
+                                    <span class="feature-tag">Digital Display</span>
+                                    <span class="feature-tag">Fast Charging</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Su-vastika 1350VA Pure Sine Wave Inverter">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Su-vastika 1700VA Inverter -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://i0.wp.com/suvastika.com/wp-content/uploads/2024/07/UPS-Pure-Sine-Wave-With-ATC-LCD-1700-12V.jpg?fit=2000%2C700&ssl=1" alt="Su-vastika 1700VA Inverter">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Su-vastika 1700VA Pure Sine Wave</div>
+                                <div class="product-brand">Su-vastika</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Capacity:</span>
+                                        <span class="spec-value">1700VA (12V)</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Type:</span>
+                                        <span class="spec-value">Home UPS</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Battery:</span>
+                                        <span class="spec-value">Tubular, SMF</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Pure Sine Wave</span>
+                                    <span class="feature-tag">Digital Display</span>
+                                    <span class="feature-tag">High Capacity</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Su-vastika 1700VA Pure Sine Wave Inverter">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Su-vastika 2000VA Inverter -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://i0.wp.com/suvastika.com/wp-content/uploads/2023/06/12.jpg?fit=1030%2C505&ssl=1" alt="Su-vastika 2000VA Inverter">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Su-vastika 2000VA Pure Sine Wave</div>
+                                <div class="product-brand">Su-vastika</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Capacity:</span>
+                                        <span class="spec-value">2000VA (24V)</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Type:</span>
+                                        <span class="spec-value">Home/Commercial UPS</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Battery:</span>
+                                        <span class="spec-value">Tubular, SMF</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Pure Sine Wave</span>
+                                    <span class="feature-tag">Digital Display</span>
+                                    <span class="feature-tag">Commercial Grade</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Su-vastika 2000VA Pure Sine Wave Inverter">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Su-vastika 2500VA Inverter -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://m.media-amazon.com/images/I/41e-g0JiAhL._AC_UF894,1000_QL80_.jpg" alt="Su-vastika 2500VA Inverter">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Su-vastika 2500VA Pure Sine Wave</div>
+                                <div class="product-brand">Su-vastika</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Capacity:</span>
+                                        <span class="spec-value">2500VA (24V)</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Type:</span>
+                                        <span class="spec-value">Commercial UPS</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Battery:</span>
+                                        <span class="spec-value">Tubular, SMF</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Pure Sine Wave</span>
+                                    <span class="feature-tag">Digital Display</span>
+                                    <span class="feature-tag">High Power</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Su-vastika 2500VA Pure Sine Wave Inverter">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Su-vastika 4KV Inverter -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://i0.wp.com/suvastika.com/wp-content/uploads/2023/06/PURE-SINE-WAVE-UPS-LCD-ATC-3500_24V-1.png?fit=3375%2C2488&ssl=1" alt="Su-vastika 4KV Inverter">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Su-vastika 4KV Pure Sine Wave</div>
+                                <div class="product-brand">Su-vastika</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Capacity:</span>
+                                        <span class="spec-value">4KV (48V)</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Type:</span>
+                                        <span class="spec-value">Industrial UPS</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Battery:</span>
+                                        <span class="spec-value">Tubular, SMF</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Pure Sine Wave</span>
+                                    <span class="feature-tag">Industrial Grade</span>
+                                    <span class="feature-tag">High Capacity</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Su-vastika 4KV Pure Sine Wave Inverter">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Su-vastika 5.5KV Inverter -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://5.imimg.com/data5/SELLER/Default/2023/3/BD/RK/KX/127076610/solar-hybrid-ups-5500-48v-mppt-500x500.png" alt="Su-vastika 5.5KV Inverter">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Su-vastika 5.5KV Pure Sine Wave</div>
+                                <div class="product-brand">Su-vastika</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Capacity:</span>
+                                        <span class="spec-value">5.5KV (48V)</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Type:</span>
+                                        <span class="spec-value">Industrial UPS</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Battery:</span>
+                                        <span class="spec-value">Tubular, SMF</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Pure Sine Wave</span>
+                                    <span class="feature-tag">High Capacity</span>
+                                    <span class="feature-tag">Industrial Use</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Su-vastika 5.5KV Pure Sine Wave Inverter">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 
-                <!-- LED Bulbs Category - COMPLETE -->
-                <div class="category-content active" id="led-bulbs">
+                <!-- Batteries Category - NOW SECOND TAB -->
+                <div class="category-content" id="batteries">
+                    <div class="category-header">
+                        <h3>Batteries - Eastman, Exide, Amaron</h3>
+                        <p>High quality tubular batteries for inverters from top brands</p>
+                    </div>
+                    <div class="products-grid">
+                        <!-- Eastman 150AH Tubular Battery -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://m.media-amazon.com/images/I/71JpEijtd3L._AC_UF1000,1000_QL80_.jpg" alt="Eastman 150AH Tubular Battery">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Eastman 150AH Tubular Battery</div>
+                                <div class="product-brand">Eastman</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Capacity:</span>
+                                        <span class="spec-value">150AH</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Type:</span>
+                                        <span class="spec-value">Tubular</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Warranty:</span>
+                                        <span class="spec-value">3 Years</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Long Life</span>
+                                    <span class="feature-tag">High Performance</span>
+                                    <span class="feature-tag">Maintenance Free</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Eastman 150AH Tubular Battery">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Eastman 200AH Tubular Battery -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://m.media-amazon.com/images/I/51TlWdupQzL._AC_UF1000,1000_QL80_.jpg" alt="Eastman 200AH Tubular Battery">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Eastman 200AH Tubular Battery</div>
+                                <div class="product-brand">Eastman</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Capacity:</span>
+                                        <span class="spec-value">200AH</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Type:</span>
+                                        <span class="spec-value">Tubular</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Warranty:</span>
+                                        <span class="spec-value">3 Years</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Long Life</span>
+                                    <span class="feature-tag">High Capacity</span>
+                                    <span class="feature-tag">Deep Cycle</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Eastman 200AH Tubular Battery">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Eastman 150AH Short Tubular Battery -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://static1.industrybuying.com/products/electrical/stabilizers-inverters-ups-and-batteries/inverter-battery/ELE.INV.735243600_1757423707265.webp" alt="Eastman 150AH Short Tubular Battery">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Eastman 150AH Short Tubular Battery</div>
+                                <div class="product-brand">Eastman</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Capacity:</span>
+                                        <span class="spec-value">150AH</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Type:</span>
+                                        <span class="spec-value">Short Tubular</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Warranty:</span>
+                                        <span class="spec-value">3 Years</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Compact Size</span>
+                                    <span class="feature-tag">High Performance</span>
+                                    <span class="feature-tag">Space Saving</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Eastman 150AH Short Tubular Battery">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Eastman 180AH Short Tubular Battery -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://5.imimg.com/data5/SELLER/Default/2024/1/373552902/XN/ZI/DY/50530256/eastman-em180jst-180-ah-tubular-battery.jpg" alt="Eastman 180AH Short Tubular Battery">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Eastman 180AH Short Tubular Battery</div>
+                                <div class="product-brand">Eastman</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Capacity:</span>
+                                        <span class="spec-value">180AH</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Type:</span>
+                                        <span class="spec-value">Short Tubular</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Warranty:</span>
+                                        <span class="spec-value">3 Years</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Compact Size</span>
+                                    <span class="feature-tag">High Capacity</span>
+                                    <span class="feature-tag">Space Efficient</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Eastman 180AH Short Tubular Battery">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Exide Inva Master Battery -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://www.batteryboss.in/assets/images/batteryboss/battery/114_Exide%20Invamaster%20IMTT1500.jpg" alt="Exide Inva Master Battery">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Exide Inva Master 150AH</div>
+                                <div class="product-brand">Exide</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Capacity:</span>
+                                        <span class="spec-value">150AH</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Type:</span>
+                                        <span class="spec-value">Tubular</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Warranty:</span>
+                                        <span class="spec-value">3 Years</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Long Life</span>
+                                    <span class="feature-tag">High Performance</span>
+                                    <span class="feature-tag">Low Maintenance</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Exide Inva Master 150AH Battery">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Exide Inva Master 200AH -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://glazeimpex.com/cdn/shop/products/ExideinvaMasterTubularIT750200ahTallTubularBattery.jpg?v=1604771860" alt="Exide Inva Master 200AH">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Exide Inva Master 200AH</div>
+                                <div class="product-brand">Exide</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Capacity:</span>
+                                        <span class="spec-value">200AH</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Type:</span>
+                                        <span class="spec-value">Tubular</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Warranty:</span>
+                                        <span class="spec-value">3 Years</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Deep Cycle</span>
+                                    <span class="feature-tag">High Capacity</span>
+                                    <span class="feature-tag">Durable</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Exide Inva Master 200AH Battery">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Amaron Inverter Battery -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://m.media-amazon.com/images/I/61RDSeiNgsL.jpg" alt="Amaron Inverter Battery">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Amaron 150AH Inverter Battery</div>
+                                <div class="product-brand">Amaron</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Capacity:</span>
+                                        <span class="spec-value">150AH</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Type:</span>
+                                        <span class="spec-value">Tubular</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Warranty:</span>
+                                        <span class="spec-value">3 Years</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Long Backup</span>
+                                    <span class="feature-tag">Fast Charging</span>
+                                    <span class="feature-tag">Maintenance Free</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Amaron 150AH Inverter Battery">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Amaron 200AH Battery -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://m.media-amazon.com/images/I/41EgmA7nNXL._AC_UF894,1000_QL80_.jpg" alt="Amaron 200AH Battery">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Amaron 200AH Inverter Battery</div>
+                                <div class="product-brand">Amaron</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Capacity:</span>
+                                        <span class="spec-value">200AH</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Type:</span>
+                                        <span class="spec-value">Tubular</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Warranty:</span>
+                                        <span class="spec-value">3 Years</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">High Capacity</span>
+                                    <span class="feature-tag">Long Life</span>
+                                    <span class="feature-tag">Reliable</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Amaron 200AH Inverter Battery">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Exide Short Tubular Battery -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://www.batteryestore.com/cdn/shop/files/64429faf8afd2Exide_invahomz_ihst1500_66622346-8bc4-4619-88c8-54e1f5944263_580x.webp?v=1711452554" alt="Exide Short Tubular Battery">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Exide Short Tubular 150AH</div>
+                                <div class="product-brand">Exide</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Capacity:</span>
+                                        <span class="spec-value">150AH</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Type:</span>
+                                        <span class="spec-value">Short Tubular</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Warranty:</span>
+                                        <span class="spec-value">3 Years</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Compact Design</span>
+                                    <span class="feature-tag">Space Saving</span>
+                                    <span class="feature-tag">High Performance</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Exide Short Tubular 150AH Battery">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- NEW: Solar Rooftop Category - THIRD TAB -->
+                <div class="category-content" id="solar-rooftop">
+                    <div class="category-header">
+                        <h3>Solar Rooftop Systems</h3>
+                        <p>Complete solar solutions for residential and commercial needs with government subsidy options</p>
+                    </div>
+                    
+                    <!-- Solar Sub Tabs -->
+                    <div class="solar-sub-tabs">
+                        <div class="solar-sub-tab active" data-solar-category="residential-subsidy">
+                            <i class="fas fa-home"></i> Residential (With Subsidy)
+                        </div>
+                        <div class="solar-sub-tab" data-solar-category="residential-nonsubsidy">
+                            <i class="fas fa-home"></i> Residential (Without Subsidy)
+                        </div>
+                        <div class="solar-sub-tab" data-solar-category="commercial">
+                            <i class="fas fa-building"></i> Commercial Systems
+                        </div>
+                    </div>
+                    
+                    <!-- Residential Solar Systems WITH Subsidy -->
+                    <div class="solar-content active" id="residential-subsidy">
+                        <h4 class="text-center" style="margin-bottom: 2rem;">Residential Solar Rooftop Systems <span class="subsidy-badge">With Government Subsidy</span></h4>
+                        <div class="products-grid">
+                            <!-- 1KW Residential Solar System -->
+                            <div class="product-card solar-card">
+                                <div class="product-img">
+                                    <img src="https://housiey.com/blogs/wp-content/uploads/2025/06/PM-Surya-Ghar-Muft-Bijli-Yojana-Scheme.png" alt="1KW Solar System">
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-title">1KW Solar Rooftop System</div>
+                                    <div class="product-brand">:</div>
+                                    <div class="product-specs">
+                                        <div class="spec-item">
+                                            <span class="spec-label">Capacity:</span>
+                                            <span class="spec-value">1 KW</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">Daily Output:</span>
+                                            <span class="spec-value">4-5 Units</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">Subsidy:</span>
+                                            <span class="spec-value">Available (30,000/-)</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">Components:</span>
+                                            <span class="spec-value">Panels, Inverter, Structure</span>
+                                        </div>
+                                    </div>
+                                    <div class="product-features">
+                                        <span class="feature-tag feature-tag-solar">Net Metering</span>
+                                        <span class="feature-tag feature-tag-solar">Govt. Approved</span>
+                                        <span class="feature-tag feature-tag-solar">Subsidy Eligible</span>
+                                    </div>
+                                    <div class="product-actions">
+                                        <button class="action-btn btn-order btn-solar" data-product="1KW Solar Rooftop System (With Subsidy)">
+                                            <i class="fab fa-whatsapp"></i> Get Quote
+                                        </button>
+                                        <button class="action-btn btn-enquiry">
+                                            <i class="fas fa-info-circle"></i> Enquiry
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 2KW Residential Solar System -->
+                            <div class="product-card solar-card">
+                                <div class="product-img">
+                                    <img src="https://www.livehindustan.com/lh-img/uploadimage/library/2024/02/29/16_9/16_9_6/rooftop_solar_panel_1709205532.jpg" alt="2KW Solar System">
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-title">2KW Solar Rooftop System</div>
+                                    <div class="product-brand">:</div>
+                                    <div class="product-specs">
+                                        <div class="spec-item">
+                                            <span class="spec-label">Capacity:</span>
+                                            <span class="spec-value">2 KW</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">Daily Output:</span>
+                                            <span class="spec-value">8-10 Units</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">Subsidy:</span>
+                                            <span class="spec-value">Available (60,000/-)</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">Components:</span>
+                                            <span class="spec-value">Panels, Inverter, Structure</span>
+                                        </div>
+                                    </div>
+                                    <div class="product-features">
+                                        <span class="feature-tag feature-tag-solar">Net Metering</span>
+                                        <span class="feature-tag feature-tag-solar">Govt. Approved</span>
+                                        <span class="feature-tag feature-tag-solar">Subsidy Eligible</span>
+                                    </div>
+                                    <div class="product-actions">
+                                        <button class="action-btn btn-order btn-solar" data-product="2KW Solar Rooftop System (With Subsidy)">
+                                            <i class="fab fa-whatsapp"></i> Get Quote
+                                        </button>
+                                        <button class="action-btn btn-enquiry">
+                                            <i class="fas fa-info-circle"></i> Enquiry
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 3KW Residential Solar System -->
+                            <div class="product-card solar-card">
+                                <div class="product-img">
+                                    <img src="https://5.imimg.com/data5/SELLER/Default/2023/12/365398134/GI/RU/JI/199980450/10-kw-ongrid-solar-panel-system-500x500.jpg" alt="3KW Solar System">
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-title">3KW Solar Rooftop System</div>
+                                    <div class="product-brand">:</div>
+                                    <div class="product-specs">
+                                        <div class="spec-item">
+                                            <span class="spec-label">Capacity:</span>
+                                            <span class="spec-value">3 KW</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">Daily Output:</span>
+                                            <span class="spec-value">12-15 Units</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">Subsidy:</span>
+                                            <span class="spec-value">Available (78,000/-)</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">Components:</span>
+                                            <span class="spec-value">Panels, Inverter, Structure</span>
+                                        </div>
+                                    </div>
+                                    <div class="product-features">
+                                        <span class="feature-tag feature-tag-solar">Net Metering</span>
+                                        <span class="feature-tag feature-tag-solar">Govt. Approved</span>
+                                        <span class="feature-tag feature-tag-solar">Subsidy Eligible</span>
+                                    </div>
+                                    <div class="product-actions">
+                                        <button class="action-btn btn-order btn-solar" data-product="3KW Solar Rooftop System (With Subsidy)">
+                                            <i class="fab fa-whatsapp"></i> Get Quote
+                                        </button>
+                                        <button class="action-btn btn-enquiry">
+                                            <i class="fas fa-info-circle"></i> Enquiry
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 5KW Residential Solar System -->
+                            <div class="product-card solar-card">
+                                <div class="product-img">
+                                    <img src="https://5.imimg.com/data5/SELLER/Default/2024/9/450303195/OH/IC/HD/1660241/5kw-3-phase-pm-surya-ghar-yojana-with-subsidy.jpg" alt="5KW Solar System">
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-title">5KW Solar Rooftop System</div>
+                                    <div class="product-brand">:</div>
+                                    <div class="product-specs">
+                                        <div class="spec-item">
+                                            <span class="spec-label">Capacity:</span>
+                                            <span class="spec-value">5 KW</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">Daily Output:</span>
+                                            <span class="spec-value">20-25 Units</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">Subsidy:</span>
+                                            <span class="spec-value">Available (78,000/-)</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">Components:</span>
+                                            <span class="spec-value">Panels, Inverter, Structure</span>
+                                        </div>
+                                    </div>
+                                    <div class="product-features">
+                                        <span class="feature-tag feature-tag-solar">Net Metering</span>
+                                        <span class="feature-tag feature-tag-solar">Govt. Approved</span>
+                                        <span class="feature-tag feature-tag-solar">Subsidy Eligible</span>
+                                    </div>
+                                    <div class="product-actions">
+                                        <button class="action-btn btn-order btn-solar" data-product="5KW Solar Rooftop System (With Subsidy)">
+                                            <i class="fab fa-whatsapp"></i> Get Quote
+                                        </button>
+                                        <button class="action-btn btn-enquiry">
+                                            <i class="fas fa-info-circle"></i> Enquiry
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-center" style="margin-top: 2rem; padding: 1.5rem; background-color: rgba(255, 152, 0, 0.1); border-radius: var(--radius-md);">
+                            <h4 style="color: var(--solar); margin-bottom: 0.5rem;">Government Subsidy Benefits</h4>
+                            <p style="margin-bottom: 0.5rem;">• </p>
+                            <p style="margin-bottom: 0.5rem;">•</p>
+                            <p style="margin-bottom: 0.5rem;">• Net metering facility available</p>
+                            <p>• Complete documentation support provided</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Residential Solar Systems WITHOUT Subsidy -->
+                    <div class="solar-content" id="residential-nonsubsidy">
+                        <h4 class="text-center" style="margin-bottom: 2rem;">Residential Solar Rooftop Systems (Without Subsidy)</h4>
+                        <div class="products-grid">
+                            <!-- 1KW Residential Solar System (No Subsidy) -->
+                            <div class="product-card solar-card">
+                                <div class="product-img">
+                                    <img src="https://www.loomsolar.com/cdn/shop/articles/1_kw_18-10_c049da7a-8798-4a6e-9936-a0766aace00a.jpg?v=1688553209" alt="1KW Solar System No Subsidy">
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-title">1KW Solar System (No Subsidy)</div>
+                                    <div class="product-brand">:</div>
+                                    <div class="product-specs">
+                                        <div class="spec-item">
+                                            <span class="spec-label">Capacity:</span>
+                                            <span class="spec-value">1 KW</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">Daily Output:</span>
+                                            <span class="spec-value">4-5 Units</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">Installation:</span>
+                                            <span class="spec-value">Quick Setup</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">ROI:</span>
+                                            <span class="spec-value">3-4 Years</span>
+                                        </div>
+                                    </div>
+                                    <div class="product-features">
+                                        <span class="feature-tag feature-tag-solar">Net Metering</span>
+                                        <span class="feature-tag feature-tag-solar">Fast Installation</span>
+                                        <span class="feature-tag feature-tag-solar">Quick ROI</span>
+                                    </div>
+                                    <div class="product-actions">
+                                        <button class="action-btn btn-order btn-solar" data-product="1KW Solar Rooftop System (Without Subsidy)">
+                                            <i class="fab fa-whatsapp"></i> Get Quote
+                                        </button>
+                                        <button class="action-btn btn-enquiry">
+                                            <i class="fas fa-info-circle"></i> Enquiry
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 2KW Residential Solar System (No Subsidy) -->
+                            <div class="product-card solar-card">
+                                <div class="product-img">
+                                    <img src="https://kenbrooksolar.com/wp-content/uploads/2kW-solar-power-system-installation.jpg" alt="2KW Solar System No Subsidy">
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-title">2KW Solar System (No Subsidy)</div>
+                                    <div class="product-brand">:</div>
+                                    <div class="product-specs">
+                                        <div class="spec-item">
+                                            <span class="spec-label">Capacity:</span>
+                                            <span class="spec-value">2 KW</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">Daily Output:</span>
+                                            <span class="spec-value">8-10 Units</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">Installation:</span>
+                                            <span class="spec-value">Quick Setup</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">ROI:</span>
+                                            <span class="spec-value">3-4 Years</span>
+                                        </div>
+                                    </div>
+                                    <div class="product-features">
+                                        <span class="feature-tag feature-tag-solar">Net Metering</span>
+                                        <span class="feature-tag feature-tag-solar">Fast Installation</span>
+                                        <span class="feature-tag feature-tag-solar">Quick ROI</span>
+                                    </div>
+                                    <div class="product-actions">
+                                        <button class="action-btn btn-order btn-solar" data-product="2KW Solar Rooftop System (Without Subsidy)">
+                                            <i class="fab fa-whatsapp"></i> Get Quote
+                                        </button>
+                                        <button class="action-btn btn-enquiry">
+                                            <i class="fas fa-info-circle"></i> Enquiry
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 3KW Residential Solar System (No Subsidy) -->
+                            <div class="product-card solar-card">
+                                <div class="product-img">
+                                    <img src="https://5.imimg.com/data5/SELLER/Default/2022/1/MI/RB/LB/64908795/whatsapp-image-2022-01-30-at-8-27-51-pm-2-.jpeg" alt="3KW Solar System No Subsidy">
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-title">3KW Solar System (No Subsidy)</div>
+                                    <div class="product-brand">:</div>
+                                    <div class="product-specs">
+                                        <div class="spec-item">
+                                            <span class="spec-label">Capacity:</span>
+                                            <span class="spec-value">3 KW</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">Daily Output:</span>
+                                            <span class="spec-value">12-15 Units</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">Installation:</span>
+                                            <span class="spec-value">Quick Setup</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">ROI:</span>
+                                            <span class="spec-value">3-4 Years</span>
+                                        </div>
+                                    </div>
+                                    <div class="product-features">
+                                        <span class="feature-tag feature-tag-solar">Net Metering</span>
+                                        <span class="feature-tag feature-tag-solar">Fast Installation</span>
+                                        <span class="feature-tag feature-tag-solar">Quick ROI</span>
+                                    </div>
+                                    <div class="product-actions">
+                                        <button class="action-btn btn-order btn-solar" data-product="3KW Solar Rooftop System (Without Subsidy)">
+                                            <i class="fab fa-whatsapp"></i> Get Quote
+                                        </button>
+                                        <button class="action-btn btn-enquiry">
+                                            <i class="fas fa-info-circle"></i> Enquiry
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 5KW Residential Solar System (No Subsidy) -->
+                            <div class="product-card solar-card">
+                                <div class="product-img">
+                                    <img src="https://5.imimg.com/data5/SELLER/Default/2023/6/320045293/UD/PP/XL/86684308/5-kw-rooftop-on-grid-solar-power-plant-500x500.jpg" alt="5KW Solar System No Subsidy">
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-title">5KW Solar System (No Subsidy)</div>
+                                    <div class="product-brand">:</div>
+                                    <div class="product-specs">
+                                        <div class="spec-item">
+                                            <span class="spec-label">Capacity:</span>
+                                            <span class="spec-value">5 KW</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">Daily Output:</span>
+                                            <span class="spec-value">20-25 Units</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">Installation:</span>
+                                            <span class="spec-value">Professional Setup</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">ROI:</span>
+                                            <span class="spec-value">4-5 Years</span>
+                                        </div>
+                                    </div>
+                                    <div class="product-features">
+                                        <span class="feature-tag feature-tag-solar">Net Metering</span>
+                                        <span class="feature-tag feature-tag-solar">Fast Installation</span>
+                                        <span class="feature-tag feature-tag-solar">Quick ROI</span>
+                                    </div>
+                                    <div class="product-actions">
+                                        <button class="action-btn btn-order btn-solar" data-product="5KW Solar Rooftop System (Without Subsidy)">
+                                            <i class="fab fa-whatsapp"></i> Get Quote
+                                        </button>
+                                        <button class="action-btn btn-enquiry">
+                                            <i class="fas fa-info-circle"></i> Enquiry
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Commercial Solar Systems -->
+                    <div class="solar-content" id="commercial">
+                        <h4 class="text-center" style="margin-bottom: 2rem;">Commercial & Industrial Solar Rooftop Systems</h4>
+                        <div class="products-grid">
+                            <!-- 10KW Commercial Solar System -->
+                            <div class="product-card solar-card">
+                                <div class="product-img">
+                                    <img src="https://5.imimg.com/data5/SELLER/Default/2025/5/511174112/CK/WG/HN/29960566/10kw-commercial-solar-rooftop-system.jpg" alt="10KW Commercial Solar">
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-title">10KW Commercial Solar System</div>
+                                    <div class="product-brand">:</div>
+                                    <div class="product-specs">
+                                        <div class="spec-item">
+                                            <span class="spec-label">Capacity:</span>
+                                            <span class="spec-value">10 KW</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">Daily Output:</span>
+                                            <span class="spec-value">40-50 Units</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">Applications:</span>
+                                            <span class="spec-value">Shops, Small Offices</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">ROI:</span>
+                                            <span class="spec-value">4-5 Years</span>
+                                        </div>
+                                    </div>
+                                    <div class="product-features">
+                                        <span class="feature-tag feature-tag-solar">Commercial Use</span>
+                                        <span class="feature-tag feature-tag-solar">Net Metering</span>
+                                        <span class="feature-tag feature-tag-solar">High Efficiency</span>
+                                    </div>
+                                    <div class="product-actions">
+                                        <button class="action-btn btn-order btn-solar" data-product="10KW Commercial Solar System">
+                                            <i class="fab fa-whatsapp"></i> Get Quote
+                                        </button>
+                                        <button class="action-btn btn-enquiry">
+                                            <i class="fas fa-info-circle"></i> Enquiry
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 20KW Commercial Solar System -->
+                            <div class="product-card solar-card">
+                                <div class="product-img">
+                                    <img src="https://5.imimg.com/data5/SELLER/Default/2024/12/470625378/YT/MA/YH/128330595/solar-rooftop-on-grid-system-500x500.jpg" alt="20KW Commercial Solar">
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-title">20KW Commercial Solar System</div>
+                                    <div class="product-brand">:</div>
+                                    <div class="product-specs">
+                                        <div class="spec-item">
+                                            <span class="spec-label">Capacity:</span>
+                                            <span class="spec-value">20 KW</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">Daily Output:</span>
+                                            <span class="spec-value">80-100 Units</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">Applications:</span>
+                                            <span class="spec-value">Medium Businesses</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">ROI:</span>
+                                            <span class="spec-value">4-5 Years</span>
+                                        </div>
+                                    </div>
+                                    <div class="product-features">
+                                        <span class="feature-tag feature-tag-solar">Commercial Use</span>
+                                        <span class="feature-tag feature-tag-solar">Net Metering</span>
+                                        <span class="feature-tag feature-tag-solar">High Efficiency</span>
+                                    </div>
+                                    <div class="product-actions">
+                                        <button class="action-btn btn-order btn-solar" data-product="20KW Commercial Solar System">
+                                            <i class="fab fa-whatsapp"></i> Get Quote
+                                        </button>
+                                        <button class="action-btn btn-enquiry">
+                                            <i class="fas fa-info-circle"></i> Enquiry
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 50KW Commercial Solar System -->
+                            <div class="product-card solar-card">
+                                <div class="product-img">
+                                    <img src="https://files.unex.net/global/blog/meta/cubierta-solar-francia-portada.jpg" alt="50KW Commercial Solar">
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-title">50KW Commercial Solar System</div>
+                                    <div class="product-brand">:</div>
+                                    <div class="product-specs">
+                                        <div class="spec-item">
+                                            <span class="spec-label">Capacity:</span>
+                                            <span class="spec-value">50 KW</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">Daily Output:</span>
+                                            <span class="spec-value">200-250 Units</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">Applications:</span>
+                                            <span class="spec-value">Factories, Large Offices</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">ROI:</span>
+                                            <span class="spec-value">4-5 Years</span>
+                                        </div>
+                                    </div>
+                                    <div class="product-features">
+                                        <span class="feature-tag feature-tag-solar">Industrial Use</span>
+                                        <span class="feature-tag feature-tag-solar">Net Metering</span>
+                                        <span class="feature-tag feature-tag-solar">High Capacity</span>
+                                    </div>
+                                    <div class="product-actions">
+                                        <button class="action-btn btn-order btn-solar" data-product="50KW Commercial Solar System">
+                                            <i class="fab fa-whatsapp"></i> Get Quote
+                                        </button>
+                                        <button class="action-btn btn-enquiry">
+                                            <i class="fas fa-info-circle"></i> Enquiry
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 100KW Commercial Solar System -->
+                            <div class="product-card solar-card">
+                                <div class="product-img">
+                                    <img src="https://alpexsolar.com/resources/wp-content/uploads/2024/11/AlpexBlogs800by600.jpeg" alt="100KW Commercial Solar">
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-title">100KW+ Custom Solar System</div>
+                                    <div class="product-brand">:</div>
+                                    <div class="product-specs">
+                                        <div class="spec-item">
+                                            <span class="spec-label">Capacity:</span>
+                                            <span class="spec-value">100+ KW</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">Daily Output:</span>
+                                            <span class="spec-value">400+ Units</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">Applications:</span>
+                                            <span class="spec-value">Large Industries</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">Customization:</span>
+                                            <span class="spec-value">Fully Customizable</span>
+                                        </div>
+                                    </div>
+                                    <div class="product-features">
+                                        <span class="feature-tag feature-tag-solar">Industrial Use</span>
+                                        <span class="feature-tag feature-tag-solar">Custom Design</span>
+                                        <span class="feature-tag feature-tag-solar">High Capacity</span>
+                                    </div>
+                                    <div class="product-actions">
+                                        <button class="action-btn btn-order btn-solar" data-product="100KW+ Custom Solar System">
+                                            <i class="fab fa-whatsapp"></i> Get Quote
+                                        </button>
+                                        <button class="action-btn btn-enquiry">
+                                            <i class="fas fa-info-circle"></i> Enquiry
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-center" style="margin-top: 2rem; padding: 1.5rem; background-color: rgba(52, 152, 219, 0.1); border-radius: var(--radius-md);">
+                            <h4 style="color: var(--secondary); margin-bottom: 0.5rem;">Commercial Solar Benefits</h4>
+                            <p style="margin-bottom: 0.5rem;">• Significant reduction in electricity bills</p>
+                            <p style="margin-bottom: 0.5rem;">• Accelerated depreciation benefits (80% in first year)</p>
+                            <p style="margin-bottom: 0.5rem;">• Low maintenance costs</p>
+                            <p style="margin-bottom: 0.5rem;">• Enhanced green credentials for your business</p>
+                            <p>• Professional design and installation services</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- LED Bulbs Category - MOVED DOWN -->
+                <div class="category-content" id="led-bulbs">
+                    <!-- LED Bulbs content remains exactly the same -->
                     <div class="category-header">
                         <h3>LED Bulbs - Konexx</h3>
                         <p>Energy efficient LED bulbs with long lifespan and various wattages</p>
@@ -1836,8 +3172,9 @@
                     </div>
                 </div>
                 
-                <!-- Flood Lights Category - COMPLETE -->
+                <!-- Flood Lights Category - MOVED DOWN -->
                 <div class="category-content" id="flood-lights">
+                    <!-- Flood Lights content remains exactly the same -->
                     <div class="category-header">
                         <h3>Flood Lights - Konexx</h3>
                         <p>Outdoor flood lights for security and illumination</p>
@@ -1997,11 +3334,12 @@
                     </div>
                 </div>
                 
-                <!-- Fans Category - COMPLETE -->
+                <!-- Fans Category - MOVED DOWN -->
                 <div class="category-content" id="fans">
+                    <!-- Fans content remains exactly the same -->
                     <div class="category-header">
-                        <h3>Fans - Orpat & Konexx</h3>
-                        <p>Energy efficient ceiling fans for home and office</p>
+                        <h3>Fans - All Types</h3>
+                        <p>Ceiling fans, exhaust fans, table fans, wall fans and more</p>
                     </div>
                     <div class="products-grid">
                         <!-- Orpat 1200mm Ceiling Fan -->
@@ -2117,11 +3455,202 @@
                                 </div>
                             </div>
                         </div>
+                        
+                        <!-- Orpat Exhaust Fan -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://orpatgroup.com/wp-content/uploads/2020/12/Exhaust-Fan-Series-%E2%80%93-AXIAL-FAN-%E2%80%93-4%E2%80%B3-%E2%80%93-15W-%E2%80%93-White-1-1.jpg" alt="Orpat Exhaust Fan">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Orpat Exhaust Fan</div>
+                                <div class="product-brand">Orpat</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Size:</span>
+                                        <span class="spec-value">6 inch, 8 inch</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Type:</span>
+                                        <span class="spec-value">Ventilation Fan</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Warranty:</span>
+                                        <span class="spec-value">1 Year</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Kitchen Use</span>
+                                    <span class="feature-tag">Bathroom Use</span>
+                                    <span class="feature-tag">Ventilation</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Orpat Exhaust Fan">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Konexx Table Fan -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://5.imimg.com/data5/SELLER/Default/2025/5/507553956/WH/ET/ZF/162846046/konex-brown-24-inch-600mm-air-rapid-ceiling-fan.jpeg" alt="Konexx Table Fan">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Konexx Table Fan</div>
+                                <div class="product-brand">Konexx</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Size:</span>
+                                        <span class="spec-value">400mm</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Speed:</span>
+                                        <span class="spec-value">3 Speed Control</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Warranty:</span>
+                                        <span class="spec-value">1 Year</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Portable</span>
+                                    <span class="feature-tag">Adjustable Height</span>
+                                    <span class="feature-tag">Oscillation</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Konexx Table Fan">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Konexx Wall Fan -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://cdn.vectorstock.com/i/500p/50/94/grunge-red-not-avialable-word-square-rubber-stamp-vector-48765094.jpg" alt="Konexx Wall Fan">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Konexx Wall Fan</div>
+                                <div class="product-brand">Konexx</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Size:</span>
+                                        <span class="spec-value">400mm</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Mounting:</span>
+                                        <span class="spec-value">Wall Mounted</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Warranty:</span>
+                                        <span class="spec-value">1 Year</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Space Saving</span>
+                                    <span class="feature-tag">Adjustable Tilt</span>
+                                    <span class="feature-tag">High Velocity</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Konexx Wall Fan">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Orpat Pedestal Fan -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://tiimg.tistatic.com/fp/1/004/723/orpat-pedestal-fan-425.jpg" alt="Orpat Pedestal Fan">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Orpat Pedestal Fan</div>
+                                <div class="product-brand">Orpat</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Size:</span>
+                                        <span class="spec-value">400mm</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Height:</span>
+                                        <span class="spec-value">Adjustable</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Warranty:</span>
+                                        <span class="spec-value">1 Year</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Height Adjustable</span>
+                                    <span class="feature-tag">Remote Control</span>
+                                    <span class="feature-tag">Timer Function</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Orpat Pedestal Fan">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Konexx Exhaust Fan with Shutter -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://static.vecteezy.com/system/resources/thumbnails/023/103/916/small_2x/not-available-rubber-stamp-seal-vector.jpg" alt="Konexx Exhaust Fan with Shutter">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Konexx Exhaust Fan with Shutter</div>
+                                <div class="product-brand">Konexx</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Size:</span>
+                                        <span class="spec-value">6 inch, 8 inch</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Feature:</span>
+                                        <span class="spec-value">Auto Shutter</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Warranty:</span>
+                                        <span class="spec-value">1 Year</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Auto Shutter</span>
+                                    <span class="feature-tag">Insect Proof</span>
+                                    <span class="feature-tag">Moisture Proof</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Konexx Exhaust Fan with Shutter">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 
-                <!-- Room Heaters Category - COMPLETE -->
+                <!-- Room Heaters Category - MOVED DOWN -->
                 <div class="category-content" id="heaters">
+                    <!-- Room Heaters content remains exactly the same -->
                     <div class="category-header">
                         <h3>Room Heaters - Konexx & Oreva</h3>
                         <p>Energy efficient room heaters for winter comfort</p>
@@ -2243,8 +3772,9 @@
                     </div>
                 </div>
                 
-                <!-- Electric Irons Category - COMPLETE -->
+                <!-- Electric Irons Category - MOVED DOWN -->
                 <div class="category-content" id="irons">
+                    <!-- Electric Irons content remains exactly the same -->
                     <div class="category-header">
                         <h3>Electric Irons - Konexx</h3>
                         <p>High quality electric irons for perfect ironing</p>
@@ -2327,505 +3857,24 @@
                         </div>
                     </div>
                 </div>
-                
-                <!-- Inverters Category - COMPLETE -->
-                <div class="category-content" id="inverters">
-                    <div class="category-header">
-                        <h3>Inverters - Su-vastika</h3>
-                        <p>Pure sine wave inverters for uninterrupted power supply</p>
-                    </div>
-                    <div class="products-grid">
-                        <!-- Su-vastika 850VA Inverter -->
-                        <div class="product-card">
-                            <div class="product-img">
-                                <img src="https://5.imimg.com/data5/SELLER/Default/2025/1/482539339/LF/LQ/FK/239517102/su-vastika-sine-wave-850-va-12v-ups.jpg" alt="Su-vastika 850VA Inverter">
-                            </div>
-                            <div class="product-info">
-                                <div class="product-title">Su-vastika 850VA Pure Sine Wave</div>
-                                <div class="product-brand">Su-vastika</div>
-                                <div class="product-specs">
-                                    <div class="spec-item">
-                                        <span class="spec-label">Capacity:</span>
-                                        <span class="spec-value">850VA (12V)</span>
-                                    </div>
-                                    <div class="spec-item">
-                                        <span class="spec-label">Type:</span>
-                                        <span class="spec-value">Home UPS</span>
-                                    </div>
-                                    <div class="spec-item">
-                                        <span class="spec-label">Battery:</span>
-                                        <span class="spec-value">Tubular, SMF</span>
-                                    </div>
-                                </div>
-                                <div class="product-features">
-                                    <span class="feature-tag">Pure Sine Wave</span>
-                                    <span class="feature-tag">Digital Display</span>
-                                    <span class="feature-tag">LCD Screen</span>
-                                </div>
-                                <div class="product-actions">
-                                    <button class="action-btn btn-order" data-product="Su-vastika 850VA Pure Sine Wave Inverter">
-                                        <i class="fab fa-whatsapp"></i> Order Now
-                                    </button>
-                                    <button class="action-btn btn-enquiry">
-                                        <i class="fas fa-info-circle"></i> Enquiry
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <!-- Su-vastika 1250VA Inverter -->
-                        <div class="product-card">
-                            <div class="product-img">
-                                <img src="https://m.media-amazon.com/images/I/41JWp3cppsL._AC_UF1000,1000_QL80_.jpg" alt="Su-vastika 1250VA Inverter">
-                            </div>
-                            <div class="product-info">
-                                <div class="product-title">Su-vastika 1250VA Pure Sine Wave</div>
-                                <div class="product-brand">Su-vastika</div>
-                                <div class="product-specs">
-                                    <div class="spec-item">
-                                        <span class="spec-label">Capacity:</span>
-                                        <span class="spec-value">1250VA (12V)</span>
-                                    </div>
-                                    <div class="spec-item">
-                                        <span class="spec-label">Type:</span>
-                                        <span class="spec-value">Home UPS</span>
-                                    </div>
-                                    <div class="spec-item">
-                                        <span class="spec-label">Battery:</span>
-                                        <span class="spec-value">Tubular, SMF</span>
-                                    </div>
-                                </div>
-                                <div class="product-features">
-                                    <span class="feature-tag">Pure Sine Wave</span>
-                                    <span class="feature-tag">Digital Display</span>
-                                    <span class="feature-tag">High Efficiency</span>
-                                </div>
-                                <div class="product-actions">
-                                    <button class="action-btn btn-order" data-product="Su-vastika 1250VA Pure Sine Wave Inverter">
-                                        <i class="fab fa-whatsapp"></i> Order Now
-                                    </button>
-                                    <button class="action-btn btn-enquiry">
-                                        <i class="fas fa-info-circle"></i> Enquiry
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <!-- Su-vastika 1350VA Inverter -->
-                        <div class="product-card">
-                            <div class="product-img">
-                                <img src="https://m.media-amazon.com/images/I/51U3zaJGuXL._AC_UF894,1000_QL80_.jpg" alt="Su-vastika 1350VA Inverter">
-                            </div>
-                            <div class="product-info">
-                                <div class="product-title">Su-vastika 1350VA Pure Sine Wave</div>
-                                <div class="product-brand">Su-vastika</div>
-                                <div class="product-specs">
-                                    <div class="spec-item">
-                                        <span class="spec-label">Capacity:</span>
-                                        <span class="spec-value">1350VA (12V)</span>
-                                    </div>
-                                    <div class="spec-item">
-                                        <span class="spec-label">Type:</span>
-                                        <span class="spec-value">Home UPS</span>
-                                    </div>
-                                    <div class="spec-item">
-                                        <span class="spec-label">Battery:</span>
-                                        <span class="spec-value">Tubular, SMF</span>
-                                    </div>
-                                </div>
-                                <div class="product-features">
-                                    <span class="feature-tag">Pure Sine Wave</span>
-                                    <span class="feature-tag">Digital Display</span>
-                                    <span class="feature-tag">Fast Charging</span>
-                                </div>
-                                <div class="product-actions">
-                                    <button class="action-btn btn-order" data-product="Su-vastika 1350VA Pure Sine Wave Inverter">
-                                        <i class="fab fa-whatsapp"></i> Order Now
-                                    </button>
-                                    <button class="action-btn btn-enquiry">
-                                        <i class="fas fa-info-circle"></i> Enquiry
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <!-- Su-vastika 1700VA Inverter -->
-                        <div class="product-card">
-                            <div class="product-img">
-                                <img src="https://i0.wp.com/suvastika.com/wp-content/uploads/2024/07/UPS-Pure-Sine-Wave-With-ATC-LCD-1700-12V.jpg?fit=2000%2C700&ssl=1" alt="Su-vastika 1700VA Inverter">
-                            </div>
-                            <div class="product-info">
-                                <div class="product-title">Su-vastika 1700VA Pure Sine Wave</div>
-                                <div class="product-brand">Su-vastika</div>
-                                <div class="product-specs">
-                                    <div class="spec-item">
-                                        <span class="spec-label">Capacity:</span>
-                                        <span class="spec-value">1700VA (12V)</span>
-                                    </div>
-                                    <div class="spec-item">
-                                        <span class="spec-label">Type:</span>
-                                        <span class="spec-value">Home UPS</span>
-                                    </div>
-                                    <div class="spec-item">
-                                        <span class="spec-label">Battery:</span>
-                                        <span class="spec-value">Tubular, SMF</span>
-                                    </div>
-                                </div>
-                                <div class="product-features">
-                                    <span class="feature-tag">Pure Sine Wave</span>
-                                    <span class="feature-tag">Digital Display</span>
-                                    <span class="feature-tag">High Capacity</span>
-                                </div>
-                                <div class="product-actions">
-                                    <button class="action-btn btn-order" data-product="Su-vastika 1700VA Pure Sine Wave Inverter">
-                                        <i class="fab fa-whatsapp"></i> Order Now
-                                    </button>
-                                    <button class="action-btn btn-enquiry">
-                                        <i class="fas fa-info-circle"></i> Enquiry
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <!-- Su-vastika 2000VA Inverter -->
-                        <div class="product-card">
-                            <div class="product-img">
-                                <img src="https://i0.wp.com/suvastika.com/wp-content/uploads/2023/06/12.jpg?fit=1030%2C505&ssl=1" alt="Su-vastika 2000VA Inverter">
-                            </div>
-                            <div class="product-info">
-                                <div class="product-title">Su-vastika 2000VA Pure Sine Wave</div>
-                                <div class="product-brand">Su-vastika</div>
-                                <div class="product-specs">
-                                    <div class="spec-item">
-                                        <span class="spec-label">Capacity:</span>
-                                        <span class="spec-value">2000VA (24V)</span>
-                                    </div>
-                                    <div class="spec-item">
-                                        <span class="spec-label">Type:</span>
-                                        <span class="spec-value">Home/Commercial UPS</span>
-                                    </div>
-                                    <div class="spec-item">
-                                        <span class="spec-label">Battery:</span>
-                                        <span class="spec-value">Tubular, SMF</span>
-                                    </div>
-                                </div>
-                                <div class="product-features">
-                                    <span class="feature-tag">Pure Sine Wave</span>
-                                    <span class="feature-tag">Digital Display</span>
-                                    <span class="feature-tag">Commercial Grade</span>
-                                </div>
-                                <div class="product-actions">
-                                    <button class="action-btn btn-order" data-product="Su-vastika 2000VA Pure Sine Wave Inverter">
-                                        <i class="fab fa-whatsapp"></i> Order Now
-                                    </button>
-                                    <button class="action-btn btn-enquiry">
-                                        <i class="fas fa-info-circle"></i> Enquiry
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <!-- Su-vastika 2500VA Inverter -->
-                        <div class="product-card">
-                            <div class="product-img">
-                                <img src="https://m.media-amazon.com/images/I/41e-g0JiAhL._AC_UF894,1000_QL80_.jpg" alt="Su-vastika 2500VA Inverter">
-                            </div>
-                            <div class="product-info">
-                                <div class="product-title">Su-vastika 2500VA Pure Sine Wave</div>
-                                <div class="product-brand">Su-vastika</div>
-                                <div class="product-specs">
-                                    <div class="spec-item">
-                                        <span class="spec-label">Capacity:</span>
-                                        <span class="spec-value">2500VA (24V)</span>
-                                    </div>
-                                    <div class="spec-item">
-                                        <span class="spec-label">Type:</span>
-                                        <span class="spec-value">Commercial UPS</span>
-                                    </div>
-                                    <div class="spec-item">
-                                        <span class="spec-label">Battery:</span>
-                                        <span class="spec-value">Tubular, SMF</span>
-                                    </div>
-                                </div>
-                                <div class="product-features">
-                                    <span class="feature-tag">Pure Sine Wave</span>
-                                    <span class="feature-tag">Digital Display</span>
-                                    <span class="feature-tag">High Power</span>
-                                </div>
-                                <div class="product-actions">
-                                    <button class="action-btn btn-order" data-product="Su-vastika 2500VA Pure Sine Wave Inverter">
-                                        <i class="fab fa-whatsapp"></i> Order Now
-                                    </button>
-                                    <button class="action-btn btn-enquiry">
-                                        <i class="fas fa-info-circle"></i> Enquiry
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <!-- Su-vastika 4KV Inverter -->
-                        <div class="product-card">
-                            <div class="product-img">
-                                <img src="https://i0.wp.com/suvastika.com/wp-content/uploads/2023/06/PURE-SINE-WAVE-UPS-LCD-ATC-3500_24V-1.png?fit=3375%2C2488&ssl=1" alt="Su-vastika 4KV Inverter">
-                            </div>
-                            <div class="product-info">
-                                <div class="product-title">Su-vastika 4KV Pure Sine Wave</div>
-                                <div class="product-brand">Su-vastika</div>
-                                <div class="product-specs">
-                                    <div class="spec-item">
-                                        <span class="spec-label">Capacity:</span>
-                                        <span class="spec-value">4KV (48V)</span>
-                                    </div>
-                                    <div class="spec-item">
-                                        <span class="spec-label">Type:</span>
-                                        <span class="spec-value">Industrial UPS</span>
-                                    </div>
-                                    <div class="spec-item">
-                                        <span class="spec-label">Battery:</span>
-                                        <span class="spec-value">Tubular, SMF</span>
-                                    </div>
-                                </div>
-                                <div class="product-features">
-                                    <span class="feature-tag">Pure Sine Wave</span>
-                                    <span class="feature-tag">Industrial Grade</span>
-                                    <span class="feature-tag">High Capacity</span>
-                                </div>
-                                <div class="product-actions">
-                                    <button class="action-btn btn-order" data-product="Su-vastika 4KV Pure Sine Wave Inverter">
-                                        <i class="fab fa-whatsapp"></i> Order Now
-                                    </button>
-                                    <button class="action-btn btn-enquiry">
-                                        <i class="fas fa-info-circle"></i> Enquiry
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <!-- Su-vastika 5.5KV Inverter -->
-                        <div class="product-card">
-                            <div class="product-img">
-                                <img src="https://5.imimg.com/data5/SELLER/Default/2023/3/BD/RK/KX/127076610/solar-hybrid-ups-5500-48v-mppt-500x500.png" alt="Su-vastika 5.5KV Inverter">
-                            </div>
-                            <div class="product-info">
-                                <div class="product-title">Su-vastika 5.5KV Pure Sine Wave</div>
-                                <div class="product-brand">Su-vastika</div>
-                                <div class="product-specs">
-                                    <div class="spec-item">
-                                        <span class="spec-label">Capacity:</span>
-                                        <span class="spec-value">5.5KV (48V)</span>
-                                    </div>
-                                    <div class="spec-item">
-                                        <span class="spec-label">Type:</span>
-                                        <span class="spec-value">Industrial UPS</span>
-                                    </div>
-                                    <div class="spec-item">
-                                        <span class="spec-label">Battery:</span>
-                                        <span class="spec-value">Tubular, SMF</span>
-                                    </div>
-                                </div>
-                                <div class="product-features">
-                                    <span class="feature-tag">Pure Sine Wave</span>
-                                    <span class="feature-tag">High Capacity</span>
-                                    <span class="feature-tag">Industrial Use</span>
-                                </div>
-                                <div class="product-actions">
-                                    <button class="action-btn btn-order" data-product="Su-vastika 5.5KV Pure Sine Wave Inverter">
-                                        <i class="fab fa-whatsapp"></i> Order Now
-                                    </button>
-                                    <button class="action-btn btn-enquiry">
-                                        <i class="fas fa-info-circle"></i> Enquiry
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Batteries Category - COMPLETE -->
-                <div class="category-content" id="batteries">
-                    <div class="category-header">
-                        <h3>Batteries - Eastman</h3>
-                        <p>High quality tubular batteries for inverters</p>
-                    </div>
-                    <div class="products-grid">
-                        <!-- Eastman 150AH Tubular Battery -->
-                        <div class="product-card">
-                            <div class="product-img">
-                                <img src="https://m.media-amazon.com/images/I/71JpEijtd3L._AC_UF1000,1000_QL80_.jpg" alt="Eastman 150AH Tubular Battery">
-                            </div>
-                            <div class="product-info">
-                                <div class="product-title">Eastman 150AH Tubular Battery</div>
-                                <div class="product-brand">Eastman</div>
-                                <div class="product-specs">
-                                    <div class="spec-item">
-                                        <span class="spec-label">Capacity:</span>
-                                        <span class="spec-value">150AH</span>
-                                    </div>
-                                    <div class="spec-item">
-                                        <span class="spec-label">Type:</span>
-                                        <span class="spec-value">Tubular</span>
-                                    </div>
-                                    <div class="spec-item">
-                                        <span class="spec-label">Warranty:</span>
-                                        <span class="spec-value">3 Years</span>
-                                    </div>
-                                </div>
-                                <div class="product-features">
-                                    <span class="feature-tag">Long Life</span>
-                                    <span class="feature-tag">High Performance</span>
-                                    <span class="feature-tag">Maintenance Free</span>
-                                </div>
-                                <div class="product-actions">
-                                    <button class="action-btn btn-order" data-product="Eastman 150AH Tubular Battery">
-                                        <i class="fab fa-whatsapp"></i> Order Now
-                                    </button>
-                                    <button class="action-btn btn-enquiry">
-                                        <i class="fas fa-info-circle"></i> Enquiry
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <!-- Eastman 200AH Tubular Battery -->
-                        <div class="product-card">
-                            <div class="product-img">
-                                <img src="https://m.media-amazon.com/images/I/51TlWdupQzL._AC_UF1000,1000_QL80_.jpg" alt="Eastman 200AH Tubular Battery">
-                            </div>
-                            <div class="product-info">
-                                <div class="product-title">Eastman 200AH Tubular Battery</div>
-                                <div class="product-brand">Eastman</div>
-                                <div class="product-specs">
-                                    <div class="spec-item">
-                                        <span class="spec-label">Capacity:</span>
-                                        <span class="spec-value">200AH</span>
-                                    </div>
-                                    <div class="spec-item">
-                                        <span class="spec-label">Type:</span>
-                                        <span class="spec-value">Tubular</span>
-                                    </div>
-                                    <div class="spec-item">
-                                        <span class="spec-label">Warranty:</span>
-                                        <span class="spec-value">3 Years</span>
-                                    </div>
-                                </div>
-                                <div class="product-features">
-                                    <span class="feature-tag">Long Life</span>
-                                    <span class="feature-tag">High Capacity</span>
-                                    <span class="feature-tag">Deep Cycle</span>
-                                </div>
-                                <div class="product-actions">
-                                    <button class="action-btn btn-order" data-product="Eastman 200AH Tubular Battery">
-                                        <i class="fab fa-whatsapp"></i> Order Now
-                                    </button>
-                                    <button class="action-btn btn-enquiry">
-                                        <i class="fas fa-info-circle"></i> Enquiry
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <!-- Eastman 150AH Short Tubular Battery -->
-                        <div class="product-card">
-                            <div class="product-img">
-                                <img src="https://static1.industrybuying.com/products/electrical/stabilizers-inverters-ups-and-batteries/inverter-battery/ELE.INV.735243600_1757423707265.webp" alt="Eastman 150AH Short Tubular Battery">
-                            </div>
-                            <div class="product-info">
-                                <div class="product-title">Eastman 150AH Short Tubular Battery</div>
-                                <div class="product-brand">Eastman</div>
-                                <div class="product-specs">
-                                    <div class="spec-item">
-                                        <span class="spec-label">Capacity:</span>
-                                        <span class="spec-value">150AH</span>
-                                    </div>
-                                    <div class="spec-item">
-                                        <span class="spec-label">Type:</span>
-                                        <span class="spec-value">Short Tubular</span>
-                                    </div>
-                                    <div class="spec-item">
-                                        <span class="spec-label">Warranty:</span>
-                                        <span class="spec-value">3 Years</span>
-                                    </div>
-                                </div>
-                                <div class="product-features">
-                                    <span class="feature-tag">Compact Size</span>
-                                    <span class="feature-tag">High Performance</span>
-                                    <span class="feature-tag">Space Saving</span>
-                                </div>
-                                <div class="product-actions">
-                                    <button class="action-btn btn-order" data-product="Eastman 150AH Short Tubular Battery">
-                                        <i class="fab fa-whatsapp"></i> Order Now
-                                    </button>
-                                    <button class="action-btn btn-enquiry">
-                                        <i class="fas fa-info-circle"></i> Enquiry
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <!-- Eastman 200AH Short Tubular Battery -->
-                        <div class="product-card">
-                            <div class="product-img">
-                                <img src="https://5.imimg.com/data5/SELLER/Default/2024/1/373552902/XN/ZI/DY/50530256/eastman-em180jst-180-ah-tubular-battery.jpg" alt="Eastman 200AH Short Tubular Battery">
-                            </div>
-                            <div class="product-info">
-                                <div class="product-title">Eastman 180AH Short Tubular Battery</div>
-                                <div class="product-brand">Eastman</div>
-                                <div class="product-specs">
-                                    <div class="spec-item">
-                                        <span class="spec-label">Capacity:</span>
-                                        <span class="spec-value">180AH</span>
-                                    </div>
-                                    <div class="spec-item">
-                                        <span class="spec-label">Type:</span>
-                                        <span class="spec-value">Short Tubular</span>
-                                    </div>
-                                    <div class="spec-item">
-                                        <span class="spec-label">Warranty:</span>
-                                        <span class="spec-value">3 Years</span>
-                                    </div>
-                                </div>
-                                <div class="product-features">
-                                    <span class="feature-tag">Compact Size</span>
-                                    <span class="feature-tag">High Capacity</span>
-                                    <span class="feature-tag">Space Efficient</span>
-                                </div>
-                                <div class="product-actions">
-                                    <button class="action-btn btn-order" data-product="Eastman 200AH Short Tubular Battery">
-                                        <i class="fab fa-whatsapp"></i> Order Now
-                                    </button>
-                                    <button class="action-btn btn-enquiry">
-                                        <i class="fas fa-info-circle"></i> Enquiry
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
             </div>
         </div>
     </section>
     
-    <!-- Brands Section -->
+    <!-- Brands Section - UPDATED WITH SOLAR BRAND -->
     <section class="section" id="brands">
         <div class="container">
             <div class="section-title">
                 <h2>Trusted Brands</h2>
-                <p>We sell products from top electrical brands in the market with warranty</p>
+                <p>We sell products from top electrical and solar brands in the market with warranty</p>
             </div>
             <div class="brands-container">
-                <div class="brand-card">
-                    <div class="brand-icon">
-                        <i class="fas fa-lightbulb"></i>
-                    </div>
-                    <div class="brand-name">Konexx</div>
-                    <div class="brand-products">LED Bulbs, Flood Lights, Fans, Heaters, Irons</div>
-                </div>
                 <div class="brand-card">
                     <div class="brand-icon">
                         <i class="fas fa-bolt"></i>
                     </div>
                     <div class="brand-name">Su-vastika</div>
-                    <div class="brand-products">Inverters & UPS Systems</div>
+                    <div class="brand-products">Inverters, UPS Systems & Solar Solutions</div>
                 </div>
                 <div class="brand-card">
                     <div class="brand-icon">
@@ -2836,10 +3885,24 @@
                 </div>
                 <div class="brand-card">
                     <div class="brand-icon">
+                        <i class="fas fa-solar-panel"></i>
+                    </div>
+                    <div class="brand-name">Su-vastika Solar</div>
+                    <div class="brand-products">Solar Rooftop Systems</div>
+                </div>
+                <div class="brand-card">
+                    <div class="brand-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <div class="brand-name">Konexx</div>
+                    <div class="brand-products">LED Bulbs, Flood Lights, Fans, Heaters, Irons</div>
+                </div>
+                <div class="brand-card">
+                    <div class="brand-icon">
                         <i class="fas fa-fan"></i>
                     </div>
                     <div class="brand-name">Orpat</div>
-                    <div class="brand-products">Ceiling Fans (BLDC & Normal)</div>
+                    <div class="brand-products">Ceiling Fans, Exhaust Fans, Pedestal Fans</div>
                 </div>
                 <div class="brand-card">
                     <div class="brand-icon">
@@ -2847,6 +3910,20 @@
                     </div>
                     <div class="brand-name">Oreva</div>
                     <div class="brand-products">Slim Room Heaters</div>
+                </div>
+                <div class="brand-card">
+                    <div class="brand-icon">
+                        <i class="fas fa-battery-full"></i>
+                    </div>
+                    <div class="brand-name">Exide</div>
+                    <div class="brand-products">Inverter Batteries (Tubular & Short)</div>
+                </div>
+                <div class="brand-card">
+                    <div class="brand-icon">
+                        <i class="fas fa-car-battery"></i>
+                    </div>
+                    <div class="brand-name">Amaron</div>
+                    <div class="brand-products">Premium Inverter Batteries</div>
                 </div>
             </div>
         </div>
@@ -2857,7 +3934,7 @@
         <div class="container">
             <div class="section-title">
                 <h2>Contact Us</h2>
-                <p>Visit our store or contact us for your electrical needs</p>
+                <p>Visit our store or contact us for your electrical and solar needs</p>
             </div>
             <div class="contact-grid">
                 <div class="contact-info">
@@ -2924,7 +4001,7 @@
                         </div>
                         <div class="form-group">
                             <label for="message" class="form-label">Your Message *</label>
-                            <textarea id="message" class="form-control" required placeholder="Tell us about your electrical needs"></textarea>
+                            <textarea id="message" class="form-control" required placeholder="Tell us about your electrical or solar needs"></textarea>
                         </div>
                         <button type="submit" class="btn btn-primary btn-full">
                             <i class="fas fa-paper-plane"></i> Send Enquiry
@@ -2941,10 +4018,10 @@
             <div class="footer-grid">
                 <div class="footer-column">
                     <h3>Santosh Electricals</h3>
-                    <p>Your trusted electrical shop in Kesarkar Peth, Satara for premium products from top brands. We provide quality electrical solutions for home and business.</p>
+                    <p>Your trusted electrical and solar shop in Kesarkar Peth, Satara for premium products from top brands. We provide quality electrical and solar solutions for home and business.</p>
                     <div class="social-icons">
                         <a href="#"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.instagram.com/santoshelectricals_7335/?igsh=MXI1bGI2bGh3cW9jOQ%3D%3D" target="_blank"><i class="fab fa-instagram"></i></a>
                         <a href="https://wa.me/919075998998" target="_blank"><i class="fab fa-whatsapp"></i></a>
                     </div>
                 </div>
@@ -2975,7 +4052,7 @@
             </div>
             <div class="copyright">
                 <p>&copy; 2023 Santosh Electricals. All rights reserved. | Ground Floor, S.NO. 150 Shop No 1, Vaidya Shantikul, Kesarkar Peth, Satara</p>
-                <p>Designed for best electrical shopping experience in Satara</p>
+                <p>Designed for best electrical and solar shopping experience in Satara</p>
             </div>
         </div>
     </footer>
@@ -3036,6 +4113,8 @@
         const header = document.getElementById('header');
         const categoryTabs = document.querySelectorAll('.category-tab');
         const categoryContents = document.querySelectorAll('.category-content');
+        const solarSubTabs = document.querySelectorAll('.solar-sub-tab');
+        const solarContents = document.querySelectorAll('.solar-content');
         const orderButtons = document.querySelectorAll('.btn-order');
         const enquiryButtons = document.querySelectorAll('.btn-enquiry');
         const orderModal = document.getElementById('orderModal');
@@ -3128,6 +4207,25 @@
                 navLinksAll.forEach(l => l.classList.remove('active'));
                 const navLink = document.querySelector(`.nav-links a[href="#${categoryId}"]`);
                 if (navLink) navLink.classList.add('active');
+            });
+        });
+        
+        // Solar Sub Tab Switching
+        solarSubTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const solarCategoryId = tab.getAttribute('data-solar-category');
+                
+                // Update active solar sub tab
+                solarSubTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                // Show selected solar content
+                solarContents.forEach(content => {
+                    content.classList.remove('active');
+                    if (content.id === solarCategoryId) {
+                        content.classList.add('active');
+                    }
+                });
             });
         });
         
