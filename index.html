@@ -1,0 +1,3311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Santosh Electricals | Premium Electrical Products in Satara</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap">
+    <link rel="icon" type="image/x-icon" href="https://img.icons8.com/color/96/000000/lightning-bolt.png">
+    <style>
+        /* ===== CSS VARIABLES ===== */
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --accent-light: #ff6b6b;
+            --dark: #1a1a2e;
+            --dark-light: #2d3047;
+            --light: #ecf0f1;
+            --light-gray: #f8f9fa;
+            --gray: #34495e;
+            --gray-light: #7f8c8d;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --whatsapp: #25D366;
+            --facebook: #3b5998;
+            --instagram: #E1306C;
+            --twitter: #1DA1F2;
+            
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.15);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,0.2);
+            --shadow-xl: 0 12px 32px rgba(0,0,0,0.25);
+            
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --radius-full: 9999px;
+            
+            --transition-fast: 0.2s ease;
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.5s ease;
+            
+            --header-height: 70px;
+        }
+        
+        /* ===== RESET & BASE STYLES ===== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+            -webkit-text-size-adjust: 100%;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light-gray);
+            color: var(--dark);
+            line-height: 1.6;
+            font-weight: 400;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+        
+        /* ===== TYPOGRAPHY ===== */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        h2 {
+            font-size: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+        }
+        
+        h4 {
+            font-size: 1.25rem;
+        }
+        
+        p {
+            margin-bottom: 1rem;
+            color: var(--gray);
+        }
+        
+        a {
+            color: var(--secondary);
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+        
+        a:hover {
+            color: var(--accent);
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .text-primary {
+            color: var(--primary);
+        }
+        
+        .text-secondary {
+            color: var(--secondary);
+        }
+        
+        .text-accent {
+            color: var(--accent);
+        }
+        
+        .text-light {
+            color: var(--light);
+        }
+        
+        /* ===== LAYOUT & CONTAINERS ===== */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        .section {
+            padding: 4rem 0;
+        }
+        
+        .section-sm {
+            padding: 2rem 0;
+        }
+        
+        .section-lg {
+            padding: 6rem 0;
+        }
+        
+        .bg-white {
+            background-color: white;
+        }
+        
+        .bg-light {
+            background-color: var(--light-gray);
+        }
+        
+        .bg-dark {
+            background-color: var(--dark);
+            color: white;
+        }
+        
+        .bg-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .bg-secondary {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        /* ===== HEADER & NAVIGATION ===== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-height);
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
+            color: white;
+            z-index: 1000;
+            box-shadow: var(--shadow-lg);
+            transition: transform var(--transition-normal), background-color var(--transition-normal);
+        }
+        
+        header.header-hidden {
+            transform: translateY(-100%);
+        }
+        
+        header.scrolled {
+            background-color: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 1.5rem;
+            color: white;
+            text-decoration: none;
+            z-index: 1001;
+        }
+        
+        .logo-icon {
+            color: var(--secondary);
+            font-size: 1.75rem;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .whatsapp-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: var(--whatsapp);
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            text-decoration: none;
+            color: white;
+            transition: all var(--transition-normal);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .whatsapp-header:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-md);
+        }
+        
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 1001;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            justify-content: center;
+            align-items: center;
+            transition: background-color var(--transition-fast);
+        }
+        
+        .mobile-menu-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Navigation */
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 0.75rem;
+            border-radius: var(--radius-sm);
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary);
+            transition: all var(--transition-normal);
+            transform: translateX(-50%);
+        }
+        
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 80%;
+        }
+        
+        .nav-links a:hover,
+        .nav-links a.active {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .nav-links a i {
+            font-size: 1.1rem;
+        }
+        
+        /* Mobile Navigation */
+        @media (max-width: 992px) {
+            .mobile-menu-btn {
+                display: flex;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100vh;
+                background-color: var(--dark);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 2rem;
+                transition: left var(--transition-normal);
+                z-index: 1000;
+                padding: 2rem;
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links a {
+                font-size: 1.25rem;
+                padding: 1rem 1.5rem;
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+            
+            .nav-overlay {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.7);
+                z-index: 999;
+                opacity: 0;
+                visibility: hidden;
+                transition: all var(--transition-normal);
+            }
+            
+            .nav-overlay.active {
+                opacity: 1;
+                visibility: visible;
+            }
+        }
+        
+        /* ===== HERO SECTION ===== */
+        .hero {
+            padding-top: calc(var(--header-height) + 2rem);
+            padding-bottom: 4rem;
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), 
+                        url('https://images.unsplash.com/photo-1621905252507-b35492cc74b4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(52, 152, 219, 0.2) 0%, rgba(231, 76, 60, 0.2) 100%);
+            z-index: 0;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .hero p {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            border: none;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            white-space: nowrap;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .btn:hover::after {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .btn-primary {
+            background-color: var(--secondary);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn-primary:hover {
+            background-color: #2980b9;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .btn-whatsapp {
+            background-color: var(--whatsapp);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn-whatsapp:hover {
+            background-color: #1da851;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .btn-full {
+            width: 100%;
+        }
+        
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+        
+        .btn-lg {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+        }
+        
+        /* ===== SECTION TITLES ===== */
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2rem;
+            display: inline-block;
+            padding-bottom: 0.75rem;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary);
+            border-radius: var(--radius-full);
+        }
+        
+        .section-title p {
+            max-width: 600px;
+            margin: 1rem auto 0;
+            color: var(--gray);
+        }
+        
+        /* ===== CATEGORY SECTION ===== */
+        .category-section {
+            position: relative;
+            background-color: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+        }
+        
+        .category-tabs {
+            display: flex;
+            overflow-x: auto;
+            gap: 0.5rem;
+            padding: 1rem;
+            background-color: white;
+            border-bottom: 1px solid var(--light);
+            scrollbar-width: thin;
+        }
+        
+        .category-tabs::-webkit-scrollbar {
+            height: 4px;
+        }
+        
+        .category-tabs::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        .category-tabs::-webkit-scrollbar-thumb {
+            background-color: var(--secondary);
+            border-radius: var(--radius-full);
+        }
+        
+        .category-tab {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background-color: white;
+            border: 2px solid var(--light);
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        
+        .category-tab i {
+            font-size: 1.1rem;
+            color: var(--gray);
+        }
+        
+        .category-tab.active {
+            background-color: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+        
+        .category-tab.active i {
+            color: white;
+        }
+        
+        .category-tab:hover:not(.active) {
+            border-color: var(--secondary);
+        }
+        
+        .category-content {
+            display: none;
+            padding: 2rem;
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .category-content.active {
+            display: block;
+        }
+        
+        .category-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--light);
+        }
+        
+        .category-header h3 {
+            color: var(--dark);
+            font-size: 1.5rem;
+        }
+        
+        /* ===== PRODUCTS GRID ===== */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-normal);
+            border: 1px solid var(--light);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--secondary);
+        }
+        
+        .product-img {
+            height: 200px;
+            background-color: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            border-bottom: 1px solid var(--light);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-img img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: transform var(--transition-normal);
+        }
+        
+        .product-card:hover .product-img img {
+            transform: scale(1.05);
+        }
+        
+        .product-info {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .product-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+            line-height: 1.3;
+        }
+        
+        .product-brand {
+            display: inline-block;
+            background-color: rgba(52, 152, 219, 0.1);
+            color: var(--secondary);
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            align-self: flex-start;
+        }
+        
+        .product-specs {
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+        
+        .spec-item {
+            display: flex;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .spec-label {
+            font-weight: 600;
+            min-width: 100px;
+            color: var(--gray);
+        }
+        
+        .spec-value {
+            color: var(--dark);
+        }
+        
+        .product-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            padding-top: 0.5rem;
+            border-top: 1px dashed var(--light);
+        }
+        
+        .feature-tag {
+            display: inline-block;
+            background-color: rgba(104, 159, 56, 0.1);
+            color: #689f38;
+            padding: 0.2rem 0.6rem;
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .action-btn {
+            flex: 1;
+            padding: 0.5rem;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .btn-order {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .btn-order:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-enquiry {
+            background-color: var(--light-gray);
+            color: var(--dark);
+        }
+        
+        .btn-enquiry:hover {
+            background-color: #e1e8f0;
+        }
+        
+        /* ===== BRANDS SECTION ===== */
+        .brands-section {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .brands-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .brand-card {
+            background-color: white;
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-normal);
+            border: 1px solid var(--light);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .brand-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--secondary);
+        }
+        
+        .brand-icon {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .brand-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+        
+        .brand-products {
+            font-size: 0.9rem;
+            color: var(--gray);
+            line-height: 1.4;
+        }
+        
+        /* ===== CONTACT SECTION ===== */
+        .contact-section {
+            position: relative;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+        
+        .contact-info h3 {
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-icon {
+            background-color: rgba(52, 152, 219, 0.1);
+            color: var(--secondary);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+        
+        .contact-text h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .contact-text p {
+            color: var(--gray);
+            margin: 0;
+        }
+        
+        .business-hours {
+            background-color: var(--light-gray);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            margin-top: 2rem;
+        }
+        
+        .business-hours h4 {
+            margin-bottom: 1rem;
+        }
+        
+        .hours-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .hours-list li {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        /* ===== ORDER MODAL ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1100;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-normal);
+        }
+        
+        .modal.active {
+            display: flex;
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: var(--radius-lg);
+            max-width: 500px;
+            width: 100%;
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+            transform: translateY(20px);
+            transition: transform var(--transition-normal);
+        }
+        
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+        
+        .modal-header {
+            background-color: var(--secondary);
+            color: white;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h3 {
+            color: white;
+            margin: 0;
+            font-size: 1.5rem;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            line-height: 1;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background-color var(--transition-fast);
+        }
+        
+        .close-modal:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .modal-body {
+            padding: 2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--light);
+            border-radius: var(--radius-sm);
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: all var(--transition-fast);
+            background-color: var(--light-gray);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary);
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+        
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 4rem 0 2rem;
+            position: relative;
+        }
+        
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary) 0%, var(--accent) 100%);
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-column h3 {
+            color: white;
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.75rem;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--secondary);
+        }
+        
+        .footer-column p {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color var(--transition-fast);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+        
+        .footer-links a i {
+            width: 16px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all var(--transition-fast);
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+        
+        /* ===== BACK TO TOP BUTTON ===== */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background-color: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: all var(--transition-normal);
+            z-index: 999;
+            box-shadow: var(--shadow-lg);
+            border: none;
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .back-to-top:hover {
+            background-color: #2980b9;
+            transform: translateY(-5px);
+        }
+        
+        /* ===== FLOATING WHATSAPP BUTTON ===== */
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            width: 60px;
+            height: 60px;
+            background-color: var(--whatsapp);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            cursor: pointer;
+            z-index: 999;
+            box-shadow: var(--shadow-lg);
+            text-decoration: none;
+            transition: all var(--transition-normal);
+        }
+        
+        .floating-whatsapp:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+        }
+        
+        /* ===== RESPONSIVE STYLES ===== */
+        @media (max-width: 992px) {
+            .mobile-menu-btn {
+                display: flex;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100vh;
+                background-color: var(--dark);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 2rem;
+                transition: left var(--transition-normal);
+                z-index: 1000;
+                padding: 2rem;
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links a {
+                font-size: 1.25rem;
+                padding: 1rem 1.5rem;
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+            
+            .nav-overlay {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.7);
+                z-index: 999;
+                opacity: 0;
+                visibility: hidden;
+                transition: all var(--transition-normal);
+            }
+            
+            .nav-overlay.active {
+                opacity: 1;
+                visibility: visible;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .category-tabs {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+            }
+            
+            .category-tab {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .footer-grid {
+                gap: 2rem;
+            }
+            
+            .floating-whatsapp {
+                left: 1rem;
+                bottom: 1rem;
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+            
+            .back-to-top {
+                right: 1rem;
+                bottom: 1rem;
+                width: 45px;
+                height: 45px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 1rem;
+            }
+            
+            h1 {
+                font-size: 1.75rem;
+            }
+            
+            h2 {
+                font-size: 1.4rem;
+            }
+            
+            .section {
+                padding: 2rem 0;
+            }
+            
+            .hero {
+                padding-top: calc(var(--header-height) + 1rem);
+                padding-bottom: 2rem;
+            }
+            
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+            
+            .logo {
+                font-size: 1.25rem;
+            }
+            
+            .logo-icon {
+                font-size: 1.5rem;
+            }
+            
+            .whatsapp-header span {
+                display: none;
+            }
+            
+            .whatsapp-header {
+                padding: 0.5rem;
+                width: 40px;
+                height: 40px;
+                justify-content: center;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .product-actions {
+                flex-direction: column;
+            }
+            
+            .brands-container {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-container">
+            <a href="#home" class="logo">
+                <i class="fas fa-bolt logo-icon"></i>
+                <span>Santosh Electricals</span>
+            </a>
+            
+            <nav class="nav-links" id="navLinks">
+                <a href="#home" class="active"><i class="fas fa-home"></i> Home</a>
+                <a href="#products"><i class="fas fa-shopping-cart"></i> Products</a>
+                <a href="#brands"><i class="fas fa-tags"></i> Brands</a>
+                <a href="#contact"><i class="fas fa-phone-alt"></i> Contact</a>
+                <a href="https://wa.me/919075998998" class="btn btn-whatsapp btn-sm" target="_blank">
+                    <i class="fab fa-whatsapp"></i> WhatsApp
+                </a>
+            </nav>
+            
+            <a href="https://wa.me/919075998998" class="whatsapp-header" target="_blank">
+                <i class="fab fa-whatsapp"></i>
+                <span>Order Now</span>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+    
+    <!-- Navigation Overlay for Mobile -->
+    <div class="nav-overlay" id="navOverlay"></div>
+    
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Premium Electrical Products in Satara</h1>
+                <p>Your trusted source for Konexx, Su-vastika, Eastman, Orpat, Oreva and other top electrical brands in Kesarkar Peth, Satara. Quality products with warranty and reliable service.</p>
+                <div class="hero-buttons">
+                    <a href="#products" class="btn btn-primary">
+                        <i class="fas fa-shopping-cart"></i> Browse Products
+                    </a>
+                    <a href="https://wa.me/919075998998" class="btn btn-whatsapp" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Order on WhatsApp
+                    </a>
+                    <a href="#contact" class="btn btn-outline">
+                        <i class="fas fa-store"></i> Visit Store
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Products Section -->
+    <section class="section bg-light" id="products">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Products</h2>
+                <p>Browse our wide range of electrical products from trusted brands with warranty</p>
+            </div>
+            
+            <!-- Category Tabs -->
+            <div class="category-section">
+                <div class="category-tabs">
+                    <div class="category-tab active" data-category="led-bulbs">
+                        <i class="fas fa-lightbulb"></i> LED Bulbs
+                    </div>
+                    <div class="category-tab" data-category="flood-lights">
+                        <i class="fas fa-sun"></i> Flood Lights
+                    </div>
+                    <div class="category-tab" data-category="fans">
+                        <i class="fas fa-fan"></i> Fans
+                    </div>
+                    <div class="category-tab" data-category="heaters">
+                        <i class="fas fa-fire"></i> Room Heaters
+                    </div>
+                    <div class="category-tab" data-category="irons">
+                        <i class="fas fa-tshirt"></i> Electric Irons
+                    </div>
+                    <div class="category-tab" data-category="inverters">
+                        <i class="fas fa-bolt"></i> Inverters
+                    </div>
+                    <div class="category-tab" data-category="batteries">
+                        <i class="fas fa-car-battery"></i> Batteries
+                    </div>
+                </div>
+                
+                <!-- LED Bulbs Category - COMPLETE -->
+                <div class="category-content active" id="led-bulbs">
+                    <div class="category-header">
+                        <h3>LED Bulbs - Konexx</h3>
+                        <p>Energy efficient LED bulbs with long lifespan and various wattages</p>
+                    </div>
+                    <div class="products-grid">
+                        <!-- Konexx 1W LED Bulb -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://m.media-amazon.com/images/I/41REUal8Z1L._AC_UF1000,1000_QL80_.jpg" alt="Konexx 1W LED Bulb">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Konexx 1W LED Bulb</div>
+                                <div class="product-brand">Konexx</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Wattage:</span>
+                                        <span class="spec-value">1W</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Variants:</span>
+                                        <span class="spec-value">Multiple Colors</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Warranty:</span>
+                                        <span class="spec-value">1 Year</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Yellow</span>
+                                    <span class="feature-tag">White</span>
+                                    <span class="feature-tag">Orange</span>
+                                    <span class="feature-tag">Purple</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Konexx 1W LED Bulb">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Konexx 5W LED Bulb -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://5.imimg.com/data5/SELLER/Default/2024/8/442961029/JG/LS/TL/215266065/shine.jpeg" alt="Konexx 5W LED Bulb">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Konexx 5W LED Bulb</div>
+                                <div class="product-brand">Konexx</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Wattage:</span>
+                                        <span class="spec-value">5W</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Variants:</span>
+                                        <span class="spec-value">Warm White, Normal White</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Warranty:</span>
+                                        <span class="spec-value">2 Years</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Energy Efficient</span>
+                                    <span class="feature-tag">Long Life</span>
+                                    <span class="feature-tag">Warm White</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Konexx 5W LED Bulb">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Konexx 7W LED Bulb -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://www.jiomart.com/images/product/original/493828268/crompton-ecoglo-dynaray-led-bulb-7w-product-images-o493828268-p608148159-2-202402231615.jpg?im=Resize=(420,420)" alt="Konexx 7W LED Bulb">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Konexx 7W LED Bulb</div>
+                                <div class="product-brand">Konexx</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Wattage:</span>
+                                        <span class="spec-value">7W</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Variants:</span>
+                                        <span class="spec-value">Warm White, Normal White</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Warranty:</span>
+                                        <span class="spec-value">2 Years</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Bright Light</span>
+                                    <span class="feature-tag">Energy Saving</span>
+                                    <span class="feature-tag">Cool White</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Konexx 7W LED Bulb">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Konexx 9W LED Bulb -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://5.imimg.com/data5/SELLER/Default/2025/4/506712074/JI/MG/AK/162846046/konex-base-b22-9w-led-lamp-500x500.jpg" alt="Konexx 9W LED Bulb">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Konexx 9W LED Bulb</div>
+                                <div class="product-brand">Konexx</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Wattage:</span>
+                                        <span class="spec-value">9W</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Variants:</span>
+                                        <span class="spec-value">Warm White, Normal White</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Warranty:</span>
+                                        <span class="spec-value">2 Years</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">High Brightness</span>
+                                    <span class="feature-tag">All Variants</span>
+                                    <span class="feature-tag">Long Life</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Konexx 9W LED Bulb">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Konexx 12W LED Bulb -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://m.media-amazon.com/images/I/719ZhMFiprL._AC_UF1000,1000_QL80_.jpg" alt="Konexx 12W LED Bulb">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Konexx 12W LED Bulb</div>
+                                <div class="product-brand">Konexx</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Wattage:</span>
+                                        <span class="spec-value">12W</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Variants:</span>
+                                        <span class="spec-value">Warm White, Normal White</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Warranty:</span>
+                                        <span class="spec-value">2 Years</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Extra Bright</span>
+                                    <span class="feature-tag">All Variants</span>
+                                    <span class="feature-tag">Energy Saving</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Konexx 12W LED Bulb">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Konexx 15W LED Bulb -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://5.imimg.com/data5/SELLER/Default/2024/1/377362451/VW/WQ/IO/69676652/15w-led-bulb.jpg" alt="Konexx 15W LED Bulb">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Konexx 15W LED Bulb</div>
+                                <div class="product-brand">Konexx</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Wattage:</span>
+                                        <span class="spec-value">15W</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Variants:</span>
+                                        <span class="spec-value">Warm White, Normal White</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Warranty:</span>
+                                        <span class="spec-value">2 Years</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">High Power</span>
+                                    <span class="feature-tag">All Variants</span>
+                                    <span class="feature-tag">Super Bright</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Konexx 15W LED Bulb">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Konexx 20W LED Bulb -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://m.media-amazon.com/images/I/71P6ixI6y1L._AC_UF1000,1000_QL80_.jpg" alt="Konexx 20W LED Bulb">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Konexx 20W LED Bulb</div>
+                                <div class="product-brand">Konexx</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Wattage:</span>
+                                        <span class="spec-value">20W</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Variants:</span>
+                                        <span class="spec-value">Warm White, Normal White</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Warranty:</span>
+                                        <span class="spec-value">2 Years</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Super Bright</span>
+                                    <span class="feature-tag">All Variants</span>
+                                    <span class="feature-tag">High Lumen</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Konexx 20W LED Bulb">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Konexx 30W LED Bulb -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://static1.industrybuying.com/products/led-lights/light-bulbs/led-bulbs/LED.LED.22866786_1717136778602.webp" alt="Konexx 30W LED Bulb">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Konexx 30W LED Bulb</div>
+                                <div class="product-brand">Konexx</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Wattage:</span>
+                                        <span class="spec-value">30W</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Variants:</span>
+                                        <span class="spec-value">Warm White, Normal White</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Warranty:</span>
+                                        <span class="spec-value">3 Years</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Industrial Grade</span>
+                                    <span class="feature-tag">All Variants</span>
+                                    <span class="feature-tag">High Power</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Konexx 30W LED Bulb">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Konexx 50W LED Bulb -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://m.media-amazon.com/images/I/61cQuZf+bBL.jpg" alt="Konexx 50W LED Bulb">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Konexx 50W LED Bulb</div>
+                                <div class="product-brand">Konexx</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Wattage:</span>
+                                        <span class="spec-value">50W</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Variants:</span>
+                                        <span class="spec-value">Warm White, Normal White</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Warranty:</span>
+                                        <span class="spec-value">3 Years</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Maximum Brightness</span>
+                                    <span class="feature-tag">All Variants</span>
+                                    <span class="feature-tag">Commercial Use</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Konexx 50W LED Bulb">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Flood Lights Category - COMPLETE -->
+                <div class="category-content" id="flood-lights">
+                    <div class="category-header">
+                        <h3>Flood Lights - Konexx</h3>
+                        <p>Outdoor flood lights for security and illumination</p>
+                    </div>
+                    <div class="products-grid">
+                        <!-- Konexx 20W Flood Light -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://www.shutterstock.com/image-illustration/not-available-red-rubber-stamp-260nw-586791809.jpg" alt="Konexx 20W Flood Light">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Konexx 20W Flood Light</div>
+                                <div class="product-brand">Konexx</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Wattage:</span>
+                                        <span class="spec-value">20W</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">IP Rating:</span>
+                                        <span class="spec-value">IP66</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Warranty:</span>
+                                        <span class="spec-value">2 Years</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Waterproof</span>
+                                    <span class="feature-tag">Outdoor Use</span>
+                                    <span class="feature-tag">Durable</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Konexx 20W Flood Light">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Konexx 30W Flood Light -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://www.crompton.co.in/cdn/shop/files/30Wtrans.png?v=1692604326&width=416" alt="Konexx 30W Flood Light">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Konexx 30W Flood Light</div>
+                                <div class="product-brand">Konexx</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Wattage:</span>
+                                        <span class="spec-value">30W</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">IP Rating:</span>
+                                        <span class="spec-value">IP66</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Warranty:</span>
+                                        <span class="spec-value">2 Years</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Waterproof</span>
+                                    <span class="feature-tag">Outdoor Use</span>
+                                    <span class="feature-tag">High Brightness</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Konexx 30W Flood Light">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Konexx 50W Flood Light -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://5.imimg.com/data5/SELLER/Default/2025/1/481570194/OF/JG/NS/10408180/led-flood-light-50-watt.jpeg" alt="Konexx 50W Flood Light">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Konexx 50W Flood Light</div>
+                                <div class="product-brand">Konexx</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Wattage:</span>
+                                        <span class="spec-value">50W</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">IP Rating:</span>
+                                        <span class="spec-value">IP66</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Warranty:</span>
+                                        <span class="spec-value">2 Years</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Waterproof</span>
+                                    <span class="feature-tag">High Brightness</span>
+                                    <span class="feature-tag">Wide Coverage</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Konexx 50W Flood Light">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Konexx 100W Flood Light -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://5.imimg.com/data5/SELLER/Default/2020/10/QS/GZ/EW/12972092/100-w-flood-light.jpg" alt="Konexx 100W Flood Light">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Konexx 100W Flood Light</div>
+                                <div class="product-brand">Konexx</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Wattage:</span>
+                                        <span class="spec-value">100W</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">IP Rating:</span>
+                                        <span class="spec-value">IP66</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Special:</span>
+                                        <span class="spec-value">RGB Variant Available</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Waterproof</span>
+                                    <span class="feature-tag">RGB Colors</span>
+                                    <span class="feature-tag">Maximum Brightness</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Konexx 100W Flood Light">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Fans Category - COMPLETE -->
+                <div class="category-content" id="fans">
+                    <div class="category-header">
+                        <h3>Fans - Orpat & Konexx</h3>
+                        <p>Energy efficient ceiling fans for home and office</p>
+                    </div>
+                    <div class="products-grid">
+                        <!-- Orpat 1200mm Ceiling Fan -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://orpatgroup.com/wp-content/uploads/2020/12/Ceiling-Fans-%E2%80%93-Economy-Fans-%E2%80%93-Air-Flora-%E2%80%93-75-W-%E2%80%93-Brown-1-1.jpg" alt="Orpat 1200mm Ceiling Fan">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Orpat 1200mm Ceiling Fan</div>
+                                <div class="product-brand">Orpat</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Size:</span>
+                                        <span class="spec-value">1200mm</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Type:</span>
+                                        <span class="spec-value">BLDC, Normal</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Warranty:</span>
+                                        <span class="spec-value">2 Years</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Energy Efficient</span>
+                                    <span class="feature-tag">Multiple Types</span>
+                                    <span class="feature-tag">Quiet Operation</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Orpat 1200mm Ceiling Fan">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Konexx 600mm Ceiling Fan -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://orpatgroup.com/wp-content/uploads/2020/12/Premium-Ceiling-Fans-%E2%80%93-Air-FUSION-%E2%80%93-65-W-%E2%80%93-White-1-1.jpg" alt="Konexx 600mm Ceiling Fan">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Konexx 600mm Ceiling Fan</div>
+                                <div class="product-brand">Konexx</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Size:</span>
+                                        <span class="spec-value">600mm</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Type:</span>
+                                        <span class="spec-value">Normal</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Warranty:</span>
+                                        <span class="spec-value">2 Years</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Compact Size</span>
+                                    <span class="feature-tag">Reliable</span>
+                                    <span class="feature-tag">Quiet</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Konexx 600mm Ceiling Fan">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Konexx 1200mm Ceiling Fan -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://5.imimg.com/data5/ANDROID/Default/2022/12/RA/TQ/EH/132293886/product-jpeg.jpg" alt="Konexx 1200mm Ceiling Fan">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Konexx 1200mm Ceiling Fan</div>
+                                <div class="product-brand">Konexx</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Size:</span>
+                                        <span class="spec-value">1200mm</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Type:</span>
+                                        <span class="spec-value">Normal</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Warranty:</span>
+                                        <span class="spec-value">2 Years</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Standard Size</span>
+                                    <span class="feature-tag">Reliable</span>
+                                    <span class="feature-tag">High Airflow</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Konexx 1200mm Ceiling Fan">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Room Heaters Category - COMPLETE -->
+                <div class="category-content" id="heaters">
+                    <div class="category-header">
+                        <h3>Room Heaters - Konexx & Oreva</h3>
+                        <p>Energy efficient room heaters for winter comfort</p>
+                    </div>
+                    <div class="products-grid">
+                        <!-- Konexx 400/800 Room Heater -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://i.ytimg.com/vi/XH8wf-jNtoM/maxresdefault.jpg" alt="Konexx 400/800 Room Heater">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Konexx 400/800 Room Heater</div>
+                                <div class="product-brand">Konexx</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Wattage:</span>
+                                        <span class="spec-value">400W / 800W</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Type:</span>
+                                        <span class="spec-value">1</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Warranty:</span>
+                                        <span class="spec-value">1 Year</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Dual Wattage</span>
+                                    <span class="feature-tag">Compact Design</span>
+                                    <span class="feature-tag">Thermostat</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Konexx 400/800 Room Heater">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Konexx 1000/1800 Room Heater -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5gB88-jvk9OkGuFn3YX9su0S1LhqNpvn_Kw&s" alt="Konexx 1000/1800 Room Heater">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Konexx 1000/1800 Room Heater</div>
+                                <div class="product-brand">Konexx</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Wattage:</span>
+                                        <span class="spec-value">1000W / 1800W</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Type:</span>
+                                        <span class="spec-value">Super Slim</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Warranty:</span>
+                                        <span class="spec-value">1 Year</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Dual Wattage</span>
+                                    <span class="feature-tag">High Power</span>
+                                    <span class="feature-tag">Fast Heating</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Konexx 1000/1800 Room Heater">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Oreva 1000/2000 Room Heater -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://rukminim2.flixcart.com/image/480/640/room-heater/v/q/u/1209-oreva-original-imae26s5krw49zw5.jpeg?q=90" alt="Oreva 1000/2000 Room Heater">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Oreva 1000/2000 Room Heater</div>
+                                <div class="product-brand">Oreva</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Wattage:</span>
+                                        <span class="spec-value">1000W / 2000W</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Type:</span>
+                                        <span class="spec-value">Slim</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Warranty:</span>
+                                        <span class="spec-value">1 Year</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Dual Wattage</span>
+                                    <span class="feature-tag">Slim Design</span>
+                                    <span class="feature-tag">Energy Efficient</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Oreva 1000/2000 Room Heater">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Electric Irons Category - COMPLETE -->
+                <div class="category-content" id="irons">
+                    <div class="category-header">
+                        <h3>Electric Irons - Konexx</h3>
+                        <p>High quality electric irons for perfect ironing</p>
+                    </div>
+                    <div class="products-grid">
+                        <!-- Konexx Heavy Weight Electric Iron -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://5.imimg.com/data5/SELLER/Default/2023/10/352945691/RD/FM/NQ/59643209/a-68.jpeg" alt="Konexx Heavy Weight Electric Iron">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Konexx Heavy Weight Electric Iron</div>
+                                <div class="product-brand">Konexx</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Wattage:</span>
+                                        <span class="spec-value">750W</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Type:</span>
+                                        <span class="spec-value">Heavy Weight</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Warranty:</span>
+                                        <span class="spec-value">1 Year</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Temperature Control</span>
+                                    <span class="feature-tag">Easy Grip</span>
+                                    <span class="feature-tag">Heavy Duty</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Konexx Heavy Weight Electric Iron 750W">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Konexx Light Weight Electric Iron -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://5.imimg.com/data5/SELLER/Default/2025/4/506855805/LP/DS/DW/162846046/konexx-h-w-257-l-w-electrical-dry-iron.png" alt="Konexx Light Weight Electric Iron">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Konexx Light Weight Electric Iron</div>
+                                <div class="product-brand">Konexx</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Wattage:</span>
+                                        <span class="spec-value">1000W</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Type:</span>
+                                        <span class="spec-value">Light Weight</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Warranty:</span>
+                                        <span class="spec-value">1 Year</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Temperature Control</span>
+                                    <span class="feature-tag">Easy Grip</span>
+                                    <span class="feature-tag">Light & Easy</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Konexx Light Weight Electric Iron 1000W">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Inverters Category - COMPLETE -->
+                <div class="category-content" id="inverters">
+                    <div class="category-header">
+                        <h3>Inverters - Su-vastika</h3>
+                        <p>Pure sine wave inverters for uninterrupted power supply</p>
+                    </div>
+                    <div class="products-grid">
+                        <!-- Su-vastika 850VA Inverter -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://5.imimg.com/data5/SELLER/Default/2025/1/482539339/LF/LQ/FK/239517102/su-vastika-sine-wave-850-va-12v-ups.jpg" alt="Su-vastika 850VA Inverter">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Su-vastika 850VA Pure Sine Wave</div>
+                                <div class="product-brand">Su-vastika</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Capacity:</span>
+                                        <span class="spec-value">850VA (12V)</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Type:</span>
+                                        <span class="spec-value">Home UPS</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Battery:</span>
+                                        <span class="spec-value">Tubular, SMF</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Pure Sine Wave</span>
+                                    <span class="feature-tag">Digital Display</span>
+                                    <span class="feature-tag">LCD Screen</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Su-vastika 850VA Pure Sine Wave Inverter">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Su-vastika 1250VA Inverter -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://m.media-amazon.com/images/I/41JWp3cppsL._AC_UF1000,1000_QL80_.jpg" alt="Su-vastika 1250VA Inverter">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Su-vastika 1250VA Pure Sine Wave</div>
+                                <div class="product-brand">Su-vastika</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Capacity:</span>
+                                        <span class="spec-value">1250VA (12V)</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Type:</span>
+                                        <span class="spec-value">Home UPS</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Battery:</span>
+                                        <span class="spec-value">Tubular, SMF</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Pure Sine Wave</span>
+                                    <span class="feature-tag">Digital Display</span>
+                                    <span class="feature-tag">High Efficiency</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Su-vastika 1250VA Pure Sine Wave Inverter">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Su-vastika 1350VA Inverter -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://m.media-amazon.com/images/I/51U3zaJGuXL._AC_UF894,1000_QL80_.jpg" alt="Su-vastika 1350VA Inverter">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Su-vastika 1350VA Pure Sine Wave</div>
+                                <div class="product-brand">Su-vastika</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Capacity:</span>
+                                        <span class="spec-value">1350VA (12V)</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Type:</span>
+                                        <span class="spec-value">Home UPS</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Battery:</span>
+                                        <span class="spec-value">Tubular, SMF</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Pure Sine Wave</span>
+                                    <span class="feature-tag">Digital Display</span>
+                                    <span class="feature-tag">Fast Charging</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Su-vastika 1350VA Pure Sine Wave Inverter">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Su-vastika 1700VA Inverter -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://i0.wp.com/suvastika.com/wp-content/uploads/2024/07/UPS-Pure-Sine-Wave-With-ATC-LCD-1700-12V.jpg?fit=2000%2C700&ssl=1" alt="Su-vastika 1700VA Inverter">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Su-vastika 1700VA Pure Sine Wave</div>
+                                <div class="product-brand">Su-vastika</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Capacity:</span>
+                                        <span class="spec-value">1700VA (12V)</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Type:</span>
+                                        <span class="spec-value">Home UPS</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Battery:</span>
+                                        <span class="spec-value">Tubular, SMF</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Pure Sine Wave</span>
+                                    <span class="feature-tag">Digital Display</span>
+                                    <span class="feature-tag">High Capacity</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Su-vastika 1700VA Pure Sine Wave Inverter">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Su-vastika 2000VA Inverter -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://i0.wp.com/suvastika.com/wp-content/uploads/2023/06/12.jpg?fit=1030%2C505&ssl=1" alt="Su-vastika 2000VA Inverter">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Su-vastika 2000VA Pure Sine Wave</div>
+                                <div class="product-brand">Su-vastika</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Capacity:</span>
+                                        <span class="spec-value">2000VA (24V)</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Type:</span>
+                                        <span class="spec-value">Home/Commercial UPS</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Battery:</span>
+                                        <span class="spec-value">Tubular, SMF</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Pure Sine Wave</span>
+                                    <span class="feature-tag">Digital Display</span>
+                                    <span class="feature-tag">Commercial Grade</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Su-vastika 2000VA Pure Sine Wave Inverter">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Su-vastika 2500VA Inverter -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://m.media-amazon.com/images/I/41e-g0JiAhL._AC_UF894,1000_QL80_.jpg" alt="Su-vastika 2500VA Inverter">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Su-vastika 2500VA Pure Sine Wave</div>
+                                <div class="product-brand">Su-vastika</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Capacity:</span>
+                                        <span class="spec-value">2500VA (24V)</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Type:</span>
+                                        <span class="spec-value">Commercial UPS</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Battery:</span>
+                                        <span class="spec-value">Tubular, SMF</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Pure Sine Wave</span>
+                                    <span class="feature-tag">Digital Display</span>
+                                    <span class="feature-tag">High Power</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Su-vastika 2500VA Pure Sine Wave Inverter">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Su-vastika 4KV Inverter -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://i0.wp.com/suvastika.com/wp-content/uploads/2023/06/PURE-SINE-WAVE-UPS-LCD-ATC-3500_24V-1.png?fit=3375%2C2488&ssl=1" alt="Su-vastika 4KV Inverter">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Su-vastika 4KV Pure Sine Wave</div>
+                                <div class="product-brand">Su-vastika</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Capacity:</span>
+                                        <span class="spec-value">4KV (48V)</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Type:</span>
+                                        <span class="spec-value">Industrial UPS</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Battery:</span>
+                                        <span class="spec-value">Tubular, SMF</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Pure Sine Wave</span>
+                                    <span class="feature-tag">Industrial Grade</span>
+                                    <span class="feature-tag">High Capacity</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Su-vastika 4KV Pure Sine Wave Inverter">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Su-vastika 5.5KV Inverter -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://5.imimg.com/data5/SELLER/Default/2023/3/BD/RK/KX/127076610/solar-hybrid-ups-5500-48v-mppt-500x500.png" alt="Su-vastika 5.5KV Inverter">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Su-vastika 5.5KV Pure Sine Wave</div>
+                                <div class="product-brand">Su-vastika</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Capacity:</span>
+                                        <span class="spec-value">5.5KV (48V)</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Type:</span>
+                                        <span class="spec-value">Industrial UPS</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Battery:</span>
+                                        <span class="spec-value">Tubular, SMF</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Pure Sine Wave</span>
+                                    <span class="feature-tag">High Capacity</span>
+                                    <span class="feature-tag">Industrial Use</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Su-vastika 5.5KV Pure Sine Wave Inverter">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Batteries Category - COMPLETE -->
+                <div class="category-content" id="batteries">
+                    <div class="category-header">
+                        <h3>Batteries - Eastman</h3>
+                        <p>High quality tubular batteries for inverters</p>
+                    </div>
+                    <div class="products-grid">
+                        <!-- Eastman 150AH Tubular Battery -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://m.media-amazon.com/images/I/71JpEijtd3L._AC_UF1000,1000_QL80_.jpg" alt="Eastman 150AH Tubular Battery">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Eastman 150AH Tubular Battery</div>
+                                <div class="product-brand">Eastman</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Capacity:</span>
+                                        <span class="spec-value">150AH</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Type:</span>
+                                        <span class="spec-value">Tubular</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Warranty:</span>
+                                        <span class="spec-value">3 Years</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Long Life</span>
+                                    <span class="feature-tag">High Performance</span>
+                                    <span class="feature-tag">Maintenance Free</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Eastman 150AH Tubular Battery">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Eastman 200AH Tubular Battery -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://m.media-amazon.com/images/I/51TlWdupQzL._AC_UF1000,1000_QL80_.jpg" alt="Eastman 200AH Tubular Battery">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Eastman 200AH Tubular Battery</div>
+                                <div class="product-brand">Eastman</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Capacity:</span>
+                                        <span class="spec-value">200AH</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Type:</span>
+                                        <span class="spec-value">Tubular</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Warranty:</span>
+                                        <span class="spec-value">3 Years</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Long Life</span>
+                                    <span class="feature-tag">High Capacity</span>
+                                    <span class="feature-tag">Deep Cycle</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Eastman 200AH Tubular Battery">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Eastman 150AH Short Tubular Battery -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://static1.industrybuying.com/products/electrical/stabilizers-inverters-ups-and-batteries/inverter-battery/ELE.INV.735243600_1757423707265.webp" alt="Eastman 150AH Short Tubular Battery">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Eastman 150AH Short Tubular Battery</div>
+                                <div class="product-brand">Eastman</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Capacity:</span>
+                                        <span class="spec-value">150AH</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Type:</span>
+                                        <span class="spec-value">Short Tubular</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Warranty:</span>
+                                        <span class="spec-value">3 Years</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Compact Size</span>
+                                    <span class="feature-tag">High Performance</span>
+                                    <span class="feature-tag">Space Saving</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Eastman 150AH Short Tubular Battery">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Eastman 200AH Short Tubular Battery -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://5.imimg.com/data5/SELLER/Default/2024/1/373552902/XN/ZI/DY/50530256/eastman-em180jst-180-ah-tubular-battery.jpg" alt="Eastman 200AH Short Tubular Battery">
+                            </div>
+                            <div class="product-info">
+                                <div class="product-title">Eastman 180AH Short Tubular Battery</div>
+                                <div class="product-brand">Eastman</div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Capacity:</span>
+                                        <span class="spec-value">180AH</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Type:</span>
+                                        <span class="spec-value">Short Tubular</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Warranty:</span>
+                                        <span class="spec-value">3 Years</span>
+                                    </div>
+                                </div>
+                                <div class="product-features">
+                                    <span class="feature-tag">Compact Size</span>
+                                    <span class="feature-tag">High Capacity</span>
+                                    <span class="feature-tag">Space Efficient</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="action-btn btn-order" data-product="Eastman 200AH Short Tubular Battery">
+                                        <i class="fab fa-whatsapp"></i> Order Now
+                                    </button>
+                                    <button class="action-btn btn-enquiry">
+                                        <i class="fas fa-info-circle"></i> Enquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Brands Section -->
+    <section class="section" id="brands">
+        <div class="container">
+            <div class="section-title">
+                <h2>Trusted Brands</h2>
+                <p>We sell products from top electrical brands in the market with warranty</p>
+            </div>
+            <div class="brands-container">
+                <div class="brand-card">
+                    <div class="brand-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <div class="brand-name">Konexx</div>
+                    <div class="brand-products">LED Bulbs, Flood Lights, Fans, Heaters, Irons</div>
+                </div>
+                <div class="brand-card">
+                    <div class="brand-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="brand-name">Su-vastika</div>
+                    <div class="brand-products">Inverters & UPS Systems</div>
+                </div>
+                <div class="brand-card">
+                    <div class="brand-icon">
+                        <i class="fas fa-car-battery"></i>
+                    </div>
+                    <div class="brand-name">Eastman</div>
+                    <div class="brand-products">Tubular & Short Tubular Batteries</div>
+                </div>
+                <div class="brand-card">
+                    <div class="brand-icon">
+                        <i class="fas fa-fan"></i>
+                    </div>
+                    <div class="brand-name">Orpat</div>
+                    <div class="brand-products">Ceiling Fans (BLDC & Normal)</div>
+                </div>
+                <div class="brand-card">
+                    <div class="brand-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="brand-name">Oreva</div>
+                    <div class="brand-products">Slim Room Heaters</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>Visit our store or contact us for your electrical needs</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Santosh Electricals</h3>
+                    <div class="contact-detail">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Address</h4>
+                            <p>Ground Floor, S.NO. 150 Shop No 1,<br>Vaidya Shantikul, Kesarkar Peth,<br>Satara - 415002</p>
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Phone / WhatsApp</h4>
+                            <p>+91 9075998998</p>
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Business Hours</h4>
+                            <p>Monday - Sunday: 10:00 AM - 8:30 PM</p>
+                        </div>
+                    </div>
+                    
+                    <div class="business-hours">
+                        <h4>Store Timing</h4>
+                        <ul class="hours-list">
+                            <li>
+                                <span>Monday - Saturday</span>
+                                <span>10:00 AM - 8:30 PM</span>
+                            </li>
+                            <li>
+                                <span>Sunday</span>
+                                <span>10:00 AM - 8:30 PM</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="contact-form-container">
+                    <h3>Quick Enquiry</h3>
+                    <form id="enquiryForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name" class="form-label">Your Name *</label>
+                                <input type="text" id="name" class="form-control" required placeholder="Enter your name">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone" class="form-label">Phone Number *</label>
+                                <input type="tel" id="phone" class="form-control" required placeholder="Enter your phone number">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email Address</label>
+                            <input type="email" id="email" class="form-control" placeholder="Enter your email">
+                        </div>
+                        <div class="form-group">
+                            <label for="message" class="form-label">Your Message *</label>
+                            <textarea id="message" class="form-control" required placeholder="Tell us about your electrical needs"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <i class="fas fa-paper-plane"></i> Send Enquiry
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>Santosh Electricals</h3>
+                    <p>Your trusted electrical shop in Kesarkar Peth, Satara for premium products from top brands. We provide quality electrical solutions for home and business.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/919075998998" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#products"><i class="fas fa-chevron-right"></i> Products</a></li>
+                        <li><a href="#brands"><i class="fas fa-chevron-right"></i> Brands</a></li>
+                        <li><a href="#contact"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Business Hours</h3>
+                    <p><strong>Monday - Sunday:</strong></p>
+                    <p>10:00 AM - 8:30 PM</p>
+                    <p style="margin-top: 15px;"><strong>Open all days</strong></p>
+                    <p>We deliver in Satara city</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Payment Methods</h3>
+                    <p>We accept all major payment methods:</p>
+                    <p>• Cash</p>
+                    <p>• UPI Payments</p>
+                    <p>• Card Payments</p>
+                    <p>• Bank Transfer</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Santosh Electricals. All rights reserved. | Ground Floor, S.NO. 150 Shop No 1, Vaidya Shantikul, Kesarkar Peth, Satara</p>
+                <p>Designed for best electrical shopping experience in Satara</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Order Modal -->
+    <div class="modal" id="orderModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Place Your Order</h3>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="orderForm">
+                    <div class="form-group">
+                        <label for="customerName" class="form-label">Your Name *</label>
+                        <input type="text" id="customerName" class="form-control" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="customerPhone" class="form-label">WhatsApp Number *</label>
+                        <input type="tel" id="customerPhone" class="form-control" required placeholder="Enter your WhatsApp number">
+                    </div>
+                    <div class="form-group">
+                        <label for="productName" class="form-label">Product *</label>
+                        <input type="text" id="productName" class="form-control" required readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="quantity" class="form-label">Quantity *</label>
+                        <input type="number" id="quantity" class="form-control" value="1" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerAddress" class="form-label">Delivery Address</label>
+                        <textarea id="customerAddress" class="form-control" rows="3" placeholder="Enter your delivery address (optional)"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-whatsapp btn-full">
+                        <i class="fab fa-whatsapp"></i> Send Order via WhatsApp
+                    </button>
+                    <p style="margin-top: 15px; font-size: 0.9rem; color: var(--gray); text-align: center;">We'll contact you on WhatsApp to confirm your order</p>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/919075998998" class="floating-whatsapp" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+    
+    <script>
+        // DOM Elements
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        const navOverlay = document.getElementById('navOverlay');
+        const header = document.getElementById('header');
+        const categoryTabs = document.querySelectorAll('.category-tab');
+        const categoryContents = document.querySelectorAll('.category-content');
+        const orderButtons = document.querySelectorAll('.btn-order');
+        const enquiryButtons = document.querySelectorAll('.btn-enquiry');
+        const orderModal = document.getElementById('orderModal');
+        const closeModalBtn = document.getElementById('closeModal');
+        const orderForm = document.getElementById('orderForm');
+        const enquiryForm = document.getElementById('enquiryForm');
+        const productNameInput = document.getElementById('productName');
+        const backToTopBtn = document.getElementById('backToTop');
+        const navLinksAll = document.querySelectorAll('.nav-links a');
+        
+        // Mobile Menu Toggle
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            navOverlay.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close mobile menu when clicking overlay
+        navOverlay.addEventListener('click', () => {
+            navLinks.classList.remove('active');
+            navOverlay.classList.remove('active');
+            mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close mobile menu when clicking a link
+        navLinksAll.forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                navOverlay.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                
+                // Update active nav link
+                navLinksAll.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+        
+        // Header scroll effect
+        let lastScrollTop = 0;
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            // Add scrolled class when scrolling
+            if (scrollTop > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+            
+            // Hide/show header on scroll
+            if (scrollTop > lastScrollTop && scrollTop > 100) {
+                header.classList.add('header-hidden');
+            } else {
+                header.classList.remove('header-hidden');
+            }
+            
+            lastScrollTop = scrollTop;
+            
+            // Show/hide back to top button
+            if (scrollTop > 300) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        });
+        
+        // Category Tab Switching
+        categoryTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const categoryId = tab.getAttribute('data-category');
+                
+                // Update active tab
+                categoryTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                // Show selected category content
+                categoryContents.forEach(content => {
+                    content.classList.remove('active');
+                    if (content.id === categoryId) {
+                        content.classList.add('active');
+                    }
+                });
+                
+                // Update URL hash for deep linking
+                window.location.hash = categoryId;
+                
+                // Update active nav link
+                navLinksAll.forEach(l => l.classList.remove('active'));
+                const navLink = document.querySelector(`.nav-links a[href="#${categoryId}"]`);
+                if (navLink) navLink.classList.add('active');
+            });
+        });
+        
+        // Order Button Click
+        orderButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const productName = button.getAttribute('data-product');
+                productNameInput.value = productName;
+                orderModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+        
+        // Enquiry Button Click
+        enquiryButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const productCard = button.closest('.product-card');
+                const productName = productCard.querySelector('.product-title').textContent;
+                const productBrand = productCard.querySelector('.product-brand').textContent;
+                
+                const enquiryMessage = `Hi Santosh Electricals, I have an enquiry about ${productBrand} - ${productName}. Please provide more details.`;
+                const whatsappUrl = `https://wa.me/919075998998?text=${encodeURIComponent(enquiryMessage)}`;
+                window.open(whatsappUrl, '_blank');
+            });
+        });
+        
+        // Close Modal
+        closeModalBtn.addEventListener('click', () => {
+            orderModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+        
+        // Close modal when clicking outside
+        orderModal.addEventListener('click', (e) => {
+            if (e.target === orderModal) {
+                orderModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Order Form Submission
+        orderForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('customerName').value;
+            const phone = document.getElementById('customerPhone').value;
+            const product = document.getElementById('productName').value;
+            const quantity = document.getElementById('quantity').value;
+            const address = document.getElementById('customerAddress').value;
+            
+            // Format WhatsApp message
+            let message = `Hello Santosh Electricals!%0A%0A*Order Details:*%0A- *Name:* ${name}%0A- *Phone:* ${phone}%0A- *Product:* ${product}%0A- *Quantity:* ${quantity}`;
+            
+            if (address) {
+                message += `%0A- *Address:* ${address}`;
+            }
+            
+            message += `%0A%0APlease confirm my order and let me know the price and delivery details.`;
+            
+            // Open WhatsApp
+            const whatsappUrl = `https://wa.me/919075998998?text=${message}`;
+            window.open(whatsappUrl, '_blank');
+            
+            // Close modal and reset form
+            orderModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            orderForm.reset();
+            document.getElementById('quantity').value = 1;
+            
+            // Show success message
+            alert('Order request sent! We will contact you shortly on WhatsApp.');
+        });
+        
+        // Enquiry Form Submission
+        enquiryForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+            // Format WhatsApp message
+            let whatsappMessage = `Hello Santosh Electricals!%0A%0A*Enquiry Details:*%0A- *Name:* ${name}%0A- *Phone:* ${phone}`;
+            
+            if (email) {
+                whatsappMessage += `%0A- *Email:* ${email}`;
+            }
+            
+            whatsappMessage += `%0A- *Message:* ${message}%0A%0APlease provide more information.`;
+            
+            // Open WhatsApp
+            const whatsappUrl = `https://wa.me/919075998998?text=${encodeURIComponent(whatsappMessage)}`;
+            window.open(whatsappUrl, '_blank');
+            
+            // Reset form
+            enquiryForm.reset();
+            
+            // Show success message
+            alert('Enquiry sent! We will contact you shortly.');
+        });
+        
+        // Back to Top Functionality
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Handle hash in URL on page load
+        window.addEventListener('load', () => {
+            const hash = window.location.hash.substring(1);
+            if (hash) {
+                // Find the tab with matching data-category
+                const targetTab = document.querySelector(`.category-tab[data-category="${hash}"]`);
+                if (targetTab) {
+                    targetTab.click();
+                    
+                    // Update nav link active state
+                    navLinksAll.forEach(link => link.classList.remove('active'));
+                    const navLink = document.querySelector(`.nav-links a[href="#${hash}"]`);
+                    if (navLink) navLink.classList.add('active');
+                }
+            }
+            
+            // Add animation to product cards
+            const productCards = document.querySelectorAll('.product-card');
+            productCards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    e.preventDefault();
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Add loading animation to product cards
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+        
+        // Observe product cards
+        document.querySelectorAll('.product-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(card);
+        });
+        
+        // Initialize current year in footer
+        document.addEventListener('DOMContentLoaded', () => {
+            const year = new Date().getFullYear();
+            const copyrightElements = document.querySelectorAll('.copyright p');
+            copyrightElements.forEach(el => {
+                el.innerHTML = el.innerHTML.replace('2023', year);
+            });
+        });
+    </script>
+</body>
+</html>
